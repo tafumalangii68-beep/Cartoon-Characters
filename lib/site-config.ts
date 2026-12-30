@@ -29,6 +29,18 @@ export const siteConfig = {
   },
 } as const;
 
+/**
+ * Social profiles shown as icons in the footer. An icon appears only when its URL
+ * is filled in, so the site never shows links to accounts that don't exist.
+ */
+export const socialLinks: { network: "youtube" | "instagram" | "x" | "facebook" | "pinterest"; label: string; url: string }[] = [
+  { network: "youtube", label: "YouTube", url: "" },
+  { network: "instagram", label: "Instagram", url: "" },
+  { network: "x", label: "X (Twitter)", url: "" },
+  { network: "facebook", label: "Facebook", url: "" },
+  { network: "pinterest", label: "Pinterest", url: "" },
+];
+
 export interface NavItem {
   label: string;
   href: string;

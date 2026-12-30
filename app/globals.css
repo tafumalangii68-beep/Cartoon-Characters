@@ -23,6 +23,15 @@
   --accent-solid-hover: #24524d;
   --accent-soft: #e3eeeb;
   --danger: #a3332b;
+  /* Footer palette */
+  --footer-bg: #fbf8ed;
+  --footer-teal: #17685d;  /* white text on this is 6.4:1 */
+  --footer-mint: #ddede0;
+  --footer-divider: #e8e1cf;
+  --hill-back: #e6efe0;
+  --hill-front: #d3e5d4;
+  --bush: #86b394;
+  --bush-dark: #62997a;
   color-scheme: light;
 }
 
@@ -40,6 +49,14 @@
   --accent-solid-hover: #3a8077;
   --accent-soft: #1e3431;
   --danger: #f08b80;
+  --footer-bg: #1f1e1c;
+  --footer-teal: #17685d;
+  --footer-mint: #1f3a35;
+  --footer-divider: #3a3632;
+  --hill-back: #232c28;
+  --hill-front: #26352f;
+  --bush: #2f5446;
+  --bush-dark: #284a3d;
   color-scheme: dark;
 }
 
@@ -57,6 +74,14 @@
   --color-accent-solid-hover: var(--accent-solid-hover);
   --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-teal: var(--footer-teal);
+  --color-footer-mint: var(--footer-mint);
+  --color-footer-divider: var(--footer-divider);
+  --color-hill-back: var(--hill-back);
+  --color-hill-front: var(--hill-front);
+  --color-bush: var(--bush);
+  --color-bush-dark: var(--bush-dark);
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
