@@ -64,6 +64,15 @@ function FramedImage({ src, alt, className = "" }: { src: StaticImageData; alt: 
   );
 }
 
+/** Hero illustration per category, also used as each page's social share image. */
+export const categoryHeroImage: Record<Category["slug"], { src: StaticImageData; alt: string }> = {
+  "classic-cartoon-characters": { src: classicFox, alt: "Our original fox mascot drawn in a vintage cartoon style, dancing on a film strip beside an old movie camera" },
+  "animal-cartoon-characters": { src: bannerAnimal, alt: "Original cartoon animals walking together: a rabbit in overalls, a cat in a scarf, a duck with glasses, and a small mouse" },
+  "cartoon-villains": { src: bannerVillains, alt: "Original cartoon villain in a top hat and cape rubbing his hands, with a castle under the moon behind him" },
+  "cartoon-sidekicks": { src: bannerSidekicks, alt: "Original fox hero with a scarf standing confidently beside a nervous sidekick holding a map" },
+  "tv-cartoon-characters": { src: tvCouch, alt: "Our five original mascots on a cozy couch, seen from behind, watching a retro TV with a bowl of popcorn" },
+};
+
 /** Medium-size rounded illustration used inside page sections. */
 export function SceneImage({ src, alt, className = "" }: { src: StaticImageData; alt: string; className?: string }) {
   return (
@@ -338,7 +347,9 @@ export function CategoryDesignNote({ cat }: { cat: Category }) {
   const n = designNotes[cat.slug];
   return (
     <section aria-labelledby="design-note" className="my-12 grid items-center gap-6 rounded-[2rem] border border-stone bg-paper p-6 sm:p-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      <Image src={n.src} alt={n.alt} sizes="(min-width: 768px) 560px, 100vw" className="h-auto w-full rounded-2xl border border-stone" />
+      <Link href={`/guides/how-to-create-a-cartoon-character#${n.anchor}`} className="block overflow-hidden rounded-2xl transition-transform hover:-translate-y-1">
+        <Image src={n.src} alt={n.alt} sizes="(min-width: 768px) 560px, 100vw" className="h-auto w-full rounded-2xl border border-stone" />
+      </Link>
       <div>
         <p className="eyebrow bg-mint text-accent">Design note</p>
         <h2 id="design-note" className="mt-3 text-2xl">{n.title}</h2>

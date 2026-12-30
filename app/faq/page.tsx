@@ -13,7 +13,7 @@ const title = "Cartoon Character FAQ";
 const description =
   "Answers to common questions about cartoon characters: who came first, cartoons vs. anime, what makes a character memorable, and how this site works.";
 
-export const metadata = buildMetadata({ title, description, path: "/faq" });
+export const metadata = buildMetadata({ title, description, path: "/faq", image: faqBird, imageAlt: "Our bird mascot holding a question-mark sign" });
 
 const byQuestion = (q: string) => generalFaqs.find((f) => f.question.startsWith(q))!;
 const groups = [
@@ -47,7 +47,7 @@ export default function FaqPage() {
           </div>
           <div className="relative mx-auto w-64 md:w-full">
             <div aria-hidden="true" className="absolute -left-4 -top-4 grid h-16 w-16 rotate-[-8deg] place-items-center rounded-2xl border-2 border-[#2a2622] bg-paper font-display text-3xl font-bold text-accent shadow-[0_4px_0_0_#2a2622]">?</div>
-            <Image src={faqBird} alt="" priority sizes="(min-width: 768px) 400px, 100vw" className="h-auto w-full rounded-[2rem] border-[3px] border-[#2a2622] shadow-[0_6px_0_0_#2a2622]" />
+            <Image src={faqBird} alt="Our original bird mascot holding a sign with a big question mark" priority sizes="(min-width: 768px) 400px, 100vw" className="h-auto w-full rounded-[2rem] border-[3px] border-[#2a2622] shadow-[0_6px_0_0_#2a2622]" />
           </div>
         </div>
       </section>
@@ -55,11 +55,12 @@ export default function FaqPage() {
       <div className="container-page py-12">
         <FaqSearch groups={groups} />
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { title: "Look up a character", text: "Search the directory by name, studio, era, or role.", href: FINDER_PATH, cta: "Character Finder" },
             { title: "Browse categories", text: "Classic stars, animals, villains, sidekicks, and TV favorites.", href: "/categories", cta: "All categories" },
-            { title: "Still need help?", text: "Report a mistake or suggest a character for the directory.", href: "/contact", cta: "Contact us" },
+            { title: "Read the blog", text: "Short articles on animation history and character design.", href: "/blog", cta: "Blog articles" },
+            { title: "Still need help?", text: "Report a mistake, suggest a character, or read about us.", href: "/contact", cta: "Contact us" },
           ].map((c) => (
             <div key={c.title} className="flex flex-col rounded-[var(--radius-card)] border border-stone bg-paper p-6">
               <p className="font-display text-xl font-semibold">{c.title}</p>

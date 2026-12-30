@@ -14,7 +14,7 @@ const path = "/character-finder";
 const title = "Character Finder: Search Famous Cartoon Characters";
 const description = `Search and filter ${characters.length} famous cartoon characters by name, category, role, era, species, and studio, and see where each one first appeared.`;
 
-export const metadata = buildMetadata({ title, description, path, absoluteTitle: true });
+export const metadata = buildMetadata({ title, description, path, absoluteTitle: true, image: finderDetective, imageAlt: "Our fox mascot as a detective studying character cards" });
 
 export default function CharacterFinderPage() {
   return (
@@ -29,7 +29,7 @@ export default function CharacterFinderPage() {
           <div className="relative order-last mx-auto w-full max-w-md">
             <Image
               src={finderDetective}
-              alt=""
+              alt="Our original fox mascot as a detective with a magnifying glass and clipboard, studying pinned character cards"
               priority
               sizes="(min-width: 768px) 448px, 100vw"
               className="h-auto w-full rotate-1 rounded-[1.75rem] border-[3px] border-accent-solid shadow-[0_5px_0_0_var(--accent-solid)]"
@@ -44,7 +44,10 @@ export default function CharacterFinderPage() {
             </p>
             <p className="mt-2 text-sm text-muted">
               Searches run in your browser. Nothing you type is sent or saved.{" "}
-              <Link href="/categories" className="text-link">Browse by category instead</Link>
+              <Link href="/categories" className="text-link">Browse by category instead</Link> · Learn{" "}
+              <Link href="/blog/how-cartoon-debut-dates-work" className="text-link">how debut dates work</Link> and{" "}
+              <Link href="/about" className="text-link">how we compile the directory</Link>. Questions? See the{" "}
+              <Link href="/faq" className="text-link">FAQ</Link>.
             </p>
           </div>
         </div>

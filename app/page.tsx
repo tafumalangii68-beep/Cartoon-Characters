@@ -144,12 +144,14 @@ export default function HomePage() {
               <h2 id="facts" className="text-3xl">Cartoon facts from the directory</h2>
               <p className="mt-1 text-sm text-muted">Calculated from the {characters.length} entries in our dataset.</p>
             </div>
-            <Image
-              src={homeTown}
-              alt="Our five original mascots walking down a colorful cartoon town street past shops and a cinema"
-              sizes="(min-width: 768px) 480px, 100vw"
-              className="h-auto w-full rounded-2xl border-2 border-accent-solid shadow-[0_4px_0_0_var(--accent-solid)]"
-            />
+            <Link href={FINDER_PATH} className="block rounded-2xl transition-transform hover:-translate-y-1">
+              <Image
+                src={homeTown}
+                alt="Our five original mascots walking down a colorful cartoon town street past shops and a cinema"
+                sizes="(min-width: 768px) 480px, 100vw"
+                className="h-auto w-full rounded-2xl border-2 border-accent-solid shadow-[0_4px_0_0_var(--accent-solid)]"
+              />
+            </Link>
           </div>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {facts.map((f, i) => (
@@ -172,12 +174,14 @@ export default function HomePage() {
             </p>
             <Link href="/guides/how-to-create-a-cartoon-character" className="btn btn-primary mt-5">Read the design guide →</Link>
           </div>
-          <Image
-            src={guideExpressions}
-            alt="Expression sheet of our original fox mascot showing happy, sad, angry, surprised, scared, and smug"
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className="h-auto w-full -rotate-1 rounded-2xl border-2 border-[#2a2622] shadow-[6px_6px_0_0_#2a2622]"
-          />
+          <Link href="/guides/how-to-create-a-cartoon-character#expressions" className="block rounded-2xl transition-transform hover:-translate-y-1">
+            <Image
+              src={guideExpressions}
+              alt="Expression sheet of our original fox mascot showing happy, sad, angry, surprised, scared, and smug"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="h-auto w-full -rotate-1 rounded-2xl border-2 border-[#2a2622] shadow-[6px_6px_0_0_#2a2622]"
+            />
+          </Link>
         </section>
 
         {/* ——— From the blog ——— */}
@@ -242,7 +246,8 @@ export default function HomePage() {
             <p>
               A character can belong to several categories. Scar, for example, is both an animal character and a
               villain. The classic cutoff of {CLASSIC_CUTOFF_YEAR} is an editorial choice; there is no official date
-              when the classic era ended.
+              when the classic era ended. Read more about{" "}
+              <Link href="/about">how we compile the directory</Link>.
             </p>
           </section>
 

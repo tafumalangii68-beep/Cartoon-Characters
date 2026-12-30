@@ -4,7 +4,8 @@ import blogCalendar from "@/public/images/blog-calendar.webp";
 import blogCinema from "@/public/images/blog-cinema.webp";
 import blogGloves from "@/public/images/blog-gloves.webp";
 
-const covers = {
+/** Cover image per post (also used as the post's social share image). */
+export const blogCovers = {
   reel: { src: blogCalendar, alt: "Our fox mascot pointing at a giant calendar surrounded by film reels" },
   camera: { src: blogCinema, alt: "Our mascots queuing outside a glowing vintage cinema at night" },
   glove: { src: blogGloves, alt: "A waving white cartoon glove beside paint brushes and hand sketches" },
@@ -24,7 +25,7 @@ export default function BlogCover({
   priority?: boolean;
   decorative?: boolean;
 }) {
-  const c = covers[cover];
+  const c = blogCovers[cover];
   return (
     <div className={`relative overflow-hidden bg-sand ${className}`}>
       <Image src={c.src} alt={decorative ? "" : c.alt} fill sizes={sizes} priority={priority} className="object-cover" />

@@ -13,6 +13,10 @@ import { buildMetadata, faqSchema, itemListSchema, webPageSchema } from "@/lib/s
 import { decadeGroups, SIDEKICK_PARTNERS, speciesGroups, VILLAIN_TYPES, type Group } from "@/lib/showcase";
 import { finderUrl } from "@/lib/site-config";
 import type { CategorySlug, Character } from "@/types";
+import BlogCover from "@/components/BlogCover";
+import RichText from "@/components/RichText";
+import { posts } from "@/data/posts";
+import { categoryHeroImage } from "@/components/CategoryThemes";
 
 /** All five category pages are prerendered at build time; any other slug returns a real 404. */
 export const dynamicParams = false;
@@ -29,7 +33,8 @@ export async function generateMetadata({ params }: PageProps<"/categories/[slug]
   const { slug } = await params;
   const cat = getCategory(slug);
   if (!cat) return {};
-  return buildMetadata({ title: cat.title, description: cat.metaDescription, path: `/categories/${slug}`, absoluteTitle: true });
+  const hero = categoryHeroImage[cat.slug];
+  return buildMetadata({ title: cat.title, description: cat.metaDescription, path: `/categories/${slug}`, absoluteTitle: true, image: hero.src, imageAlt: hero.alt });
 }
 
 /** Filter chips for each category's collection. */
@@ -79,6 +84,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
   const path = `/categories/${cat.slug}`;
   const members = charactersIn(characters, cat.slug);
   const config = collectionConfig(cat.slug, members);
+  const relatedPosts = posts.filter((p) => p.related.includes(cat.slug));
 
   return (
     <>
@@ -131,12 +137,12 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
               <section key={s.heading}>
                 <h2>{s.heading}</h2>
                 {s.paragraphs.map((p) => (
-                  <p key={p.slice(0, 40)}>{p}</p>
+                  <p key={p.slice(0, 40)}><RichText text={p} /></p>
                 ))}
                 {s.bullets && (
                   <ul>
                     {s.bullets.map((b) => (
-                      <li key={b.slice(0, 40)}>{b}</li>
+                      <li key={b.slice(0, 40)}><RichText text={b} /></li>
                     ))}
                   </ul>
                 )}
@@ -175,7 +181,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
                   <span aria-hidden="true" className="font-display text-danger">✕</span> &ldquo;{m.claim}&rdquo;
                 </dt>
                 <dd className="mt-2 flex gap-2 text-muted">
-                  <span aria-hidden="true" className="font-display text-accent">✓</span> {m.reality}
+                  <span aria-hidden="true" className="font-display text-accent">✓</span> <span><RichText text={m.reality} /></span>
                 </dd>
               </div>
             ))}
@@ -194,6 +200,26 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
             <FaqList faqs={cat.faqs} />
           </div>
         </section>
+
+        {/* Related articles */}
+        {relatedPosts.length > 0 && (
+          <section className="pt-14" aria-labelledby="reading">
+            <h2 id="reading" className="text-3xl">Related articles</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {relatedPosts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/blog/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-stone bg-paper transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+                    <BlogCover cover={p.cover} className="aspect-[5/2]" />
+                    <span className="p-4">
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{p.tag}</span>
+                      <span className="mt-1 block font-display font-semibold leading-snug group-hover:text-accent">{p.title}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Related */}
         <section className="pt-14" aria-labelledby="related">

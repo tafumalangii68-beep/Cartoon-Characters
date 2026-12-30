@@ -96,24 +96,6 @@ export function StarBurst({ className = "", fill = "#ffd84d" }: { className?: st
   );
 }
 
-/** 404 page: a film reel with its strip unspooling. */
-export function UnspooledReelArt({ className = "" }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" className={className} viewBox="0 0 360 240" fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M150 120c40 40 70 90 120 70s20-80 60-70" stroke={LINE} strokeWidth="30" />
-      <path d="M150 120c40 40 70 90 120 70s20-80 60-70" stroke="#3d3631" strokeWidth="22" />
-      <path d="M150 120c40 40 70 90 120 70s20-80 60-70" stroke="#f6ebd3" strokeWidth="4" strokeDasharray="9 11" />
-      <circle cx="110" cy="110" r="80" fill="#f6ebd3" stroke={LINE} strokeWidth="7" />
-      {[0, 72, 144, 216, 288].map((d) => {
-        const r = (d * Math.PI) / 180;
-        return <circle key={d} cx={110 + Math.cos(r) * 44} cy={110 + Math.sin(r) * 44} r="18" fill="#17685d" stroke={LINE} strokeWidth="5" />;
-      })}
-      <circle cx="110" cy="110" r="12" fill={LINE} />
-      <text x="300" y="70" fontFamily="var(--font-fredoka), sans-serif" fontSize="44" fontWeight="700" fill="#17685d" stroke={LINE} strokeWidth="2">?</text>
-    </svg>
-  );
-}
-
 /** Small icon badges for the legal pages. */
 export function LegalIcon({ kind, className = "" }: { kind: "privacy" | "terms" | "cookies" | "disclaimer" | "about" | "contact"; className?: string }) {
   const paths: Record<typeof kind, React.ReactNode> = {

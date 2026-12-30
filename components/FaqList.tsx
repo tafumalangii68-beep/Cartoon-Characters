@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/types";
+import RichText from "./RichText";
 
 /** Accessible FAQ list using native <details>, so it works without JavaScript. */
 export default function FaqList({ faqs, headingLevel = "h3" }: { faqs: FaqItem[]; headingLevel?: "h2" | "h3" }) {
@@ -13,7 +14,9 @@ export default function FaqList({ faqs, headingLevel = "h3" }: { faqs: FaqItem[]
               +
             </span>
           </summary>
-          <p className="mt-3 text-muted">{faq.answer}</p>
+          <p className="mt-3 text-muted">
+            <RichText text={faq.answer} />
+          </p>
         </details>
       ))}
     </div>

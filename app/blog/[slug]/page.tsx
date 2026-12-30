@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BlogCover from "@/components/BlogCover";
+import BlogCover, { blogCovers } from "@/components/BlogCover";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CategoryCards from "@/components/CategoryCards";
 import JsonLd from "@/components/JsonLd";
+import RichText from "@/components/RichText";
 import { getPost, posts } from "@/data/posts";
-import { absoluteUrl, buildMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { articleSchema, buildMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return buildMetadata({ title: post.seoTitle, description: post.description, path: `/blog/${slug}`, type: "article", absoluteTitle: true });
+  const cover = blogCovers[post.cover];
+  return buildMetadata({ title: post.seoTitle, description: post.description, path: `/blog/${slug}`, type: "article", absoluteTitle: true, image: cover.src, imageAlt: cover.alt });
 }
 
 export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -31,17 +32,14 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   return (
     <>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          headline: post.title,
+        data={articleSchema({
+          type: "BlogPosting",
+          title: post.title,
           description: post.description,
-          mainEntityOfPage: absoluteUrl(path),
-          datePublished: post.published,
-          dateModified: siteConfig.contentUpdated,
-          inLanguage: siteConfig.language,
-          isPartOf: { "@id": `${siteConfig.url}/#website` },
-        }}
+          path,
+          published: post.published,
+          image: blogCovers[post.cover].src.src,
+        })}
       />
 
       <header className="container-page pt-8">
@@ -58,17 +56,17 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
       <article className="container-page py-12">
         <div className="prose-content mx-auto">
-          <p className="text-lg leading-relaxed">{post.intro}</p>
+          <p className="text-lg leading-relaxed"><RichText text={post.intro} /></p>
           {post.sections.map((s) => (
             <section key={s.heading}>
               <h2>{s.heading}</h2>
               {s.paragraphs.map((p) => (
-                <p key={p.slice(0, 40)}>{p}</p>
+                <p key={p.slice(0, 40)}><RichText text={p} /></p>
               ))}
               {s.bullets && (
                 <ul>
                   {s.bullets.map((b) => (
-                    <li key={b.slice(0, 40)}>{b}</li>
+                    <li key={b.slice(0, 40)}><RichText text={b} /></li>
                   ))}
                 </ul>
               )}

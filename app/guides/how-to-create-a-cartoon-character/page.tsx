@@ -22,7 +22,7 @@ const description =
   "Learn how to create an original cartoon character step by step: personality, shape language, silhouette, exaggeration, color, expressions, and model sheets.";
 const published = "2026-12-30";
 
-export const metadata = buildMetadata({ title, description, path, type: "article", absoluteTitle: true });
+export const metadata = buildMetadata({ title, description, path, type: "article", absoluteTitle: true, image: guideDesk, imageAlt: "A drawing desk with a sketchbook of fox sketches" });
 
 const topics = [
   { id: "purpose", label: "Purpose & audience" },
@@ -46,7 +46,7 @@ const Fig = (props: { src: StaticImageData; alt: string; caption: string }) => (
 export default function GuidePage() {
   return (
     <>
-      <JsonLd data={articleSchema({ title, description, path, published })} />
+      <JsonLd data={articleSchema({ title, description, path, published, image: guideDesk.src })} />
 
       {/* Sketchbook hero */}
       <section className="relative overflow-hidden border-b border-stone bg-[#fffdf6] dark:bg-[#1b1f1c]">
@@ -74,7 +74,7 @@ export default function GuidePage() {
                   <span key={i} className="h-4 w-6 rounded-full border-[3px] border-[#2a2622] bg-[#fffdf6]" />
                 ))}
               </div>
-              <Image src={guideDesk} alt="" priority sizes="(min-width: 1024px) 480px, 100vw" className="h-auto w-full rounded-xl" />
+              <Image src={guideDesk} alt="A drawing desk with an open sketchbook full of fox sketches, pencils, an eraser and color swatches" priority sizes="(min-width: 1024px) 480px, 100vw" className="h-auto w-full rounded-xl" />
             </div>
             <svg aria-hidden="true" className="absolute -bottom-8 -right-2 w-40 -rotate-[30deg]" viewBox="0 0 200 40">
               <path d="M10 20l20-12h140l20 12-20 12H30z" fill="#17685d" stroke="#2a2622" strokeWidth="4" strokeLinejoin="round" />
@@ -293,6 +293,25 @@ export default function GuidePage() {
             text="Browse famous characters by role or species to see how different studios approached heroes, villains, and sidekicks."
           />
         </div>
+
+        <section aria-labelledby="related-reading" className="mt-12">
+          <h2 id="related-reading" className="text-2xl">Related reading</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: "/blog/why-cartoon-characters-wear-gloves", label: "Why do cartoon characters wear white gloves?", tag: "Blog" },
+              { href: "/categories/cartoon-villains", label: "How cartoon villains are designed", tag: "Category" },
+              { href: "/categories/animal-cartoon-characters", label: "Animal characters, from animal-like to fully human", tag: "Category" },
+              { href: "/categories/cartoon-sidekicks", label: "Hero and sidekick pairings", tag: "Category" },
+            ].map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className="group flex h-full flex-col rounded-2xl border border-stone bg-paper p-4 transition-all hover:-translate-y-0.5 hover:border-accent">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-accent">{r.tag}</span>
+                  <span className="mt-1 font-display font-semibold leading-snug group-hover:text-accent">{r.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </article>
     </>
   );

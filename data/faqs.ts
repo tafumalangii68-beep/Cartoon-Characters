@@ -10,7 +10,7 @@ export const finderFaqs: FaqItem[] = [
   {
     question: "Why can't I find a particular character?",
     answer:
-      "The directory is a curated selection, not a complete database of every cartoon ever made. If a search returns nothing, try fewer words or clear the filters. You are also welcome to suggest an addition through the contact page.",
+      "The directory is a curated selection, not a complete database of every cartoon ever made. If a search returns nothing, try fewer words or clear the filters. You are also welcome to suggest an addition through the [contact page](/contact).",
   },
   {
     question: "What does \"first appearance\" mean?",
@@ -39,7 +39,7 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "Who was the first cartoon character?",
     answer:
-      "There is no single agreed answer because it depends on how you define \"character\" and \"cartoon\". Winsor McCay's Gertie the Dinosaur (1914) is often cited as an early example of an animated character with a personality, and Felix the Cat (1919) is widely described as the first animated character to become a major star.",
+      "There is no single agreed answer because it depends on how you define \"character\" and \"cartoon\". Winsor McCay's Gertie the Dinosaur (1914) is often cited as an early example of an animated character with a personality, and Felix the Cat (1919) is widely described as the first animated character to become a major star. See more early stars on our [classic cartoon characters](/categories/classic-cartoon-characters) page.",
   },
   {
     question: "What is the difference between a cartoon and anime?",
@@ -49,12 +49,12 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "Are cartoons only for children?",
     answer:
-      "No. Theatrical cartoons of the 1930s–1950s played for general cinema audiences, and many current animated series are made for teens and adults. Our finder lets you filter by the audience each character's debut work was made for.",
+      "No. Theatrical cartoons of the 1930s–1950s played for general cinema audiences, and many current animated series are made for teens and adults. Our [Character Finder](/character-finder) lets you filter by the audience each character's debut work was made for.",
   },
   {
     question: "What makes a cartoon character memorable?",
     answer:
-      "Designers commonly point to a clear, recognizable silhouette, a simple and limited color palette, exaggerated features, and a personality that comes through in how the character moves and reacts. Our guide to creating a cartoon character covers each of these in detail.",
+      "Designers commonly point to a clear, recognizable silhouette, a simple and limited color palette, exaggerated features, and a personality that comes through in how the character moves and reacts. Our [guide to creating a cartoon character](/guides/how-to-create-a-cartoon-character) covers each of these in detail.",
   },
   {
     question: "Why don't you show pictures of the characters?",
@@ -64,16 +64,16 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "Is this site affiliated with any studio?",
     answer:
-      "No. Cartoon Characters is an independent informational website. It is not affiliated with, sponsored by, or endorsed by any studio, network, or rights holder mentioned on the site.",
+      "No. Cartoon Characters is an independent informational website. It is not affiliated with, sponsored by, or endorsed by any studio, network, or rights holder mentioned on the site. Read more [about us](/about).",
   },
   {
     question: "How are the facts in the directory checked?",
     answer:
-      "Entries are compiled from widely published information about each character's first release, creators, and studio. Where credit or dates are disputed, the entry says so. Mistakes are possible, so please report any you find through the contact page.",
+      "Entries are compiled from widely published information about each character's first release, creators, and studio. Where credit or dates are disputed, the entry says so. Mistakes are possible, so please report any you find through the [contact page](/contact). Our [About page](/about) explains our editorial standards.",
   },
   {
     question: "Does this website use cookies?",
     answer:
-      "The site stores small items in your browser only to remember your cookie choice and, if you use the theme toggle, your light or dark theme. It does not currently use analytics or advertising cookies. See the cookie policy for details, and use the Cookie Settings link in the footer to change your choice at any time.",
+      "The site stores small items in your browser only to remember your cookie choice and, if you use the theme toggle, your light or dark theme. It does not currently use analytics or advertising cookies. See the [cookie policy](/cookie-policy) for details, and use the Cookie Settings link in the footer to change your choice at any time.",
   },
 ];

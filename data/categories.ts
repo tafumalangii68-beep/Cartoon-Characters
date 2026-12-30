@@ -22,7 +22,7 @@ export const categories: Record<CategorySlug, Category> = {
         heading: "Why 1960 is the cutoff",
         paragraphs: [
           "There is no official end date for the \"classic\" era, so we use a simple, checkable rule. By the end of the 1950s, theatrical cartoon production was shrinking and television was becoming the main home for new animated characters. MGM closed its cartoon studio in 1957, and its directors William Hanna and Joseph Barbera went on to make cartoons for television.",
-          "A fixed year keeps the list consistent. It also means a few characters who are clearly from the same tradition, such as Fred Flintstone (1960), fall just outside it. You will find them on the TV cartoon characters page instead.",
+          "A fixed year keeps the list consistent. It also means a few characters who are clearly from the same tradition, such as Fred Flintstone (1960), fall just outside it. You will find them on the [TV cartoon characters](/categories/tv-cartoon-characters) page instead. For the wider story, read [The Golden Age of American Animation, Explained](/blog/golden-age-of-american-animation).",
         ],
       },
       {
@@ -124,13 +124,13 @@ export const categories: Record<CategorySlug, Category> = {
       {
         heading: "The Goofy and Pluto question",
         paragraphs: [
-          "Goofy and Pluto are both dogs from the same studio, but Pluto is Mickey's pet while Goofy is Mickey's friend who talks and wears clothes. This is the clearest example of why we classify by depicted species rather than by behavior: both are listed as dogs, and the difference between them is a matter of anthropomorphism, not species.",
+          "Goofy and Pluto are both dogs from the same studio, but Pluto is Mickey's pet while Goofy is Mickey's friend who talks and wears clothes. This is the clearest example of why we classify by depicted species rather than by behavior: both are listed as dogs, and the difference between them is a matter of anthropomorphism, not species. White gloves are one classic trick for making animals feel more human, as our article on [why cartoon characters wear white gloves](/blog/why-cartoon-characters-wear-gloves) explains.",
         ],
       },
       {
         heading: "Most common species in the directory",
         paragraphs: [
-          "Dogs, cats, mice, and birds appear most often in our list, which reflects the chase-comedy tradition of cats versus mice and cats versus birds in theatrical shorts. Use the finder's search box to look up any species by name, for example \"cat\", \"bear\", or \"duck\".",
+          "Dogs, cats, mice, and birds appear most often in our list, which reflects the chase-comedy tradition of cats versus mice and cats versus birds in theatrical shorts. Use the [Character Finder](/character-finder) to look up any species by name, for example \"cat\", \"bear\", or \"duck\".",
         ],
       },
     ],
@@ -199,7 +199,7 @@ export const categories: Record<CategorySlug, Category> = {
       {
         heading: "Visual conventions",
         paragraphs: [
-          "Designers often give villains sharper, more angular shapes, darker or more limited color palettes, and distinctive silhouettes, while heroes tend toward rounder forms. This is a widely used convention in character design rather than a rule, and many memorable villains break it. Our guide to creating a cartoon character explains shape language in more detail.",
+          "Designers often give villains sharper, more angular shapes, darker or more limited color palettes, and distinctive silhouettes, while heroes tend toward rounder forms. This is a widely used convention in character design rather than a rule, and many memorable villains break it. Our [guide to creating a cartoon character](/guides/how-to-create-a-cartoon-character#shapes) explains shape language in more detail.",
         ],
       },
       {
@@ -230,7 +230,7 @@ export const categories: Record<CategorySlug, Category> = {
       {
         question: "Are sidekicks of villains listed here?",
         answer:
-          "No. Characters such as Iago and Muttley assist villains, so they are listed on the sidekicks page instead.",
+          "No. Characters such as Iago and Muttley assist villains, so they are listed on the [cartoon sidekicks](/categories/cartoon-sidekicks) page instead.",
       },
       {
         question: "How do I see only villains from films?",
@@ -268,19 +268,19 @@ export const categories: Record<CategorySlug, Category> = {
       {
         heading: "Hero sidekicks and villain sidekicks",
         paragraphs: [
-          "Villains need sidekicks too. Iago gives Jafar someone to scheme with, and Muttley's snickering undercuts Dick Dastardly's plans. Villain sidekicks often get some of the biggest laughs because they can react to the villain's failures in ways the audience wants to.",
+          "[Villains](/categories/cartoon-villains) need sidekicks too. Iago gives Jafar someone to scheme with, and Muttley's snickering undercuts Dick Dastardly's plans. Villain sidekicks often get some of the biggest laughs because they can react to the villain's failures in ways the audience wants to.",
         ],
       },
       {
         heading: "When the sidekick becomes the star",
         paragraphs: [
-          "Popular sidekicks sometimes outgrow their role. Goofy started as a supporting character in Mickey Mouse cartoons and later starred in his own. Timon and Pumbaa went on to lead their own television series. Some leads, such as Morty in Rick and Morty, share title billing while still functioning as the other lead's companion, which is why we note borderline cases in individual entries.",
+          "Popular sidekicks sometimes outgrow their role. Goofy started as a supporting character in Mickey Mouse cartoons and later starred in his own. Timon and Pumbaa went on to lead their own television series. Some leads, such as Morty in Rick and Morty, share title billing while still functioning as the other lead's companion, which is why we note borderline cases in individual entries. Our article on [how cartoon debut dates work](/blog/how-cartoon-debut-dates-work) covers how characters like Goofy changed over time.",
         ],
       },
       {
         heading: "Classic sidekick pairings",
         paragraphs: [
-          "Many of the best-known pairings in our list share a pattern: a big, confident lead and a smaller or more cautious companion. Fred and Barney, Yogi and Boo-Boo, and SpongeBob and Patrick all show variations on this dynamic. Use the finder with Role set to \"Sidekick\" to browse them all.",
+          "Many of the best-known pairings in our list share a pattern: a big, confident lead and a smaller or more cautious companion. Fred and Barney, Yogi and Boo-Boo, and SpongeBob and Patrick all show variations on this dynamic. [Browse every sidekick in the Character Finder](/character-finder?role=sidekick).",
         ],
       },
     ],
@@ -353,7 +353,7 @@ export const categories: Record<CategorySlug, Category> = {
       {
         heading: "Where characters debuted vs. where they are famous",
         paragraphs: [
-          "Some characters known from television did not start there. The Grinch and Arthur Read first appeared in books, and Charlie Brown in a comic strip, so they are not on this page even though many people know them from TV. The Simpsons characters are included because they began as shorts on The Tracey Ullman Show in 1987, a television program, before their own series launched in 1989.",
+          "Some characters known from television did not start there. The Grinch and Arthur Read first appeared in books, and Charlie Brown in a comic strip, so they are not on this page even though many people know them from TV. The Simpsons characters are included because they began as shorts on The Tracey Ullman Show in 1987, a television program, before their own series launched in 1989. Our article on [how cartoon debut dates work](/blog/how-cartoon-debut-dates-work) explains these rules in more detail.",
         ],
       },
     ],
@@ -373,7 +373,7 @@ export const categories: Record<CategorySlug, Category> = {
       {
         question: "Why aren't Bugs Bunny or Mickey Mouse on this page?",
         answer:
-          "They are famous on television, but they debuted in theatrical cartoons shown in cinemas. You will find them on the classic cartoon characters page.",
+          "They are famous on television, but they debuted in theatrical cartoons shown in cinemas. You will find them on the [classic cartoon characters](/categories/classic-cartoon-characters) page.",
       },
       {
         question: "Does \"teen and adult\" mean the show is explicit?",

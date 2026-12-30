@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "./site-config";
+import { plainText } from "./links";
 import type { FaqItem } from "@/types";
 
 /** Build an absolute, canonical URL from a path. Paths never end with a slash (except the root). */
@@ -16,7 +17,13 @@ interface PageMetaInput {
   absoluteTitle?: boolean;
   type?: "website" | "article";
   noIndex?: boolean;
+  /** Page-specific social image (a static image import). Defaults to the site share image. */
+  image?: { src: string; width: number; height: number };
+  imageAlt?: string;
 }
+
+/** Default social image (public/images/og-cover.jpg). */
+const DEFAULT_IMAGE = { src: "/images/og-cover.jpg", width: 1200, height: 630 };
 
 /** Consistent metadata (title, description, canonical, Open Graph, Twitter) for every page. */
 export function buildMetadata({
@@ -26,11 +33,12 @@ export function buildMetadata({
   absoluteTitle = false,
   type = "website",
   noIndex = false,
+  image: img = DEFAULT_IMAGE,
+  imageAlt,
 }: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
   const url = absoluteUrl(path);
-  // Shared social image (public/images/og-cover.jpg).
-  const image = { url: absoluteUrl("/images/og-cover.jpg"), width: 1200, height: 630, alt: `${siteConfig.name}: ${siteConfig.tagline}` };
+  const image = { url: absoluteUrl(img.src), width: img.width, height: img.height, alt: imageAlt ?? `${siteConfig.name}: ${siteConfig.tagline}` };
   return {
     title: { absolute: fullTitle },
     description,
@@ -120,15 +128,30 @@ export function faqSchema(faqs: FaqItem[]): JsonLd {
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
+      acceptedAnswer: { "@type": "Answer", text: plainText(f.answer) },
     })),
   };
 }
 
-export function articleSchema(input: { title: string; description: string; path: string; published: string }): JsonLd {
+/** The site itself as author/publisher (no invented people). */
+const siteOrg = () => ({
+  "@type": "Organization",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  logo: absoluteUrl("/images/logo.png"),
+});
+
+export function articleSchema(input: {
+  title: string;
+  description: string;
+  path: string;
+  published: string;
+  type?: "Article" | "BlogPosting";
+  image?: string;
+}): JsonLd {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": input.type ?? "Article",
     headline: input.title,
     description: input.description,
     mainEntityOfPage: absoluteUrl(input.path),
@@ -136,5 +159,8 @@ export function articleSchema(input: { title: string; description: string; path:
     dateModified: siteConfig.contentUpdated,
     inLanguage: siteConfig.language,
     isPartOf: { "@id": `${siteConfig.url}/#website` },
+    author: siteOrg(),
+    publisher: siteOrg(),
+    ...(input.image ? { image: absoluteUrl(input.image) } : {}),
   };
 }

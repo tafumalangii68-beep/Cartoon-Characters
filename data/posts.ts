@@ -28,7 +28,7 @@ export const posts: Post[] = [
     title: "How Cartoon Debut Dates Work, and Why They're Often Disputed",
     seoTitle: "How Cartoon Debut Dates Work (and Why They're Disputed)",
     description:
-      "Why a cartoon character's first appearance is harder to pin down than it looks: release vs. production, prototypes, name changes, adaptations, and disputed credit.",
+      "Why a cartoon character's first appearance is hard to pin down: release vs. production, prototypes, name changes, adaptations, and disputed credit.",
     published: "2026-12-30",
     readMinutes: 5,
     tag: "Animation history",
@@ -40,7 +40,7 @@ export const posts: Post[] = [
         heading: "Released or produced?",
         paragraphs: [
           "The first source of confusion is the gap between making a cartoon and releasing it. Mickey Mouse is the classic example. Plane Crazy was produced first, but Steamboat Willie was the first Mickey cartoon released to the public, in 1928. Plane Crazy was released later, with sound added.",
-          "We date every character by first public release or publication, because that is when audiences actually met them, and because release dates are usually better documented than production schedules.",
+          "We date every character by first public release or publication, because that is when audiences actually met them, and because release dates are usually better documented than production schedules. You can see every debut date in the [Character Finder](/character-finder).",
         ],
       },
       {
@@ -54,7 +54,7 @@ export const posts: Post[] = [
         heading: "Name changes",
         paragraphs: ["Some characters debuted under a different name, which can make them hard to trace in old records:"],
         bullets: [
-          "Goofy first appeared in Mickey's Revue (1932) as Dippy Dawg.",
+          "Goofy first appeared in Mickey's Revue (1932) as Dippy Dawg, as one of our [cartoon sidekicks](/categories/cartoon-sidekicks).",
           "Tom, of Tom and Jerry, was called Jasper in his first cartoon, Puss Gets the Boot (1940).",
           "Betty Boop's design changed too: she was first drawn with dog-like features before becoming fully human.",
         ],
@@ -63,14 +63,14 @@ export const posts: Post[] = [
         heading: "Adaptations: book first, cartoon later",
         paragraphs: [
           "Plenty of famous cartoon characters didn't start in cartoons at all. Winnie the Pooh first appeared in A. A. Milne's 1926 book, decades before Disney's 1966 featurette. Popeye began in the Thimble Theatre newspaper comic strip in 1929 and was first animated by Fleischer Studios in 1933. The Grinch was a 1957 Dr. Seuss book before the 1966 television special.",
-          "For these characters we use the original publication date, so the directory reflects when the character was created, not when it was first animated.",
+          "For these characters we use the original publication date, so the directory reflects when the character was created, not when it was first animated. Many of them appear on our [classic cartoon characters](/categories/classic-cartoon-characters) page.",
         ],
       },
       {
         heading: "Disputed credit",
         paragraphs: [
           "Even when the date is clear, the creator may not be. Credit for Felix the Cat, who first appeared in Feline Follies (1919), has long been disputed between studio owner Pat Sullivan and animator Otto Messmer. Studio-era cartoons were team efforts, and official credits did not always reflect who did the creative work.",
-          "Our rule: name creators where credit is clear, note disputes openly, and leave the field blank rather than guess when credit was shared across a studio.",
+          "Our rule: name creators where credit is clear, note disputes openly, and leave the field blank rather than guess when credit was shared across a studio. Read more about [how we compile the directory](/about).",
         ],
       },
       {
@@ -84,14 +84,14 @@ export const posts: Post[] = [
         ],
       },
     ],
-    related: ["classic-cartoon-characters", "tv-cartoon-characters"],
+    related: ["classic-cartoon-characters", "tv-cartoon-characters", "cartoon-sidekicks"],
   },
   {
     slug: "golden-age-of-american-animation",
     title: "The Golden Age of American Animation, Explained",
     seoTitle: "The Golden Age of American Animation, Explained",
     description:
-      "A short guide to the golden age of American animation: theatrical shorts, the rise of sound, the big studios and their stars, and why the era faded as television arrived.",
+      "A short guide to the golden age of American animation: theatrical shorts, the rise of sound, the big studios and their stars, and why the era faded.",
     published: "2026-12-30",
     readMinutes: 6,
     tag: "Animation history",
@@ -114,7 +114,9 @@ export const posts: Post[] = [
       },
       {
         heading: "The studios and their stars",
-        paragraphs: ["Several studios competed for screen time, each with its own style and characters:"],
+        paragraphs: [
+          "Several studios competed for screen time, each with its own style and characters. You can browse them all on our [classic cartoon characters](/categories/classic-cartoon-characters) page:",
+        ],
         bullets: [
           "Disney: Mickey and Minnie Mouse (1928), Pluto (1930), Goofy (1932), and Donald Duck (1934), plus feature films such as Pinocchio (1940).",
           "Fleischer Studios: Betty Boop (1930) and, from 1933, animated Popeye cartoons.",
@@ -127,25 +129,25 @@ export const posts: Post[] = [
         heading: "How theatrical shorts worked",
         paragraphs: [
           "A typical cartoon ran for several minutes and was shown in cinemas alongside newsreels and a feature film. Because they were made for general audiences, not just children, many golden-age cartoons were full of jokes aimed at adults.",
-          "Studios released a steady stream of shorts with recurring stars, which is why so many characters from this era have dozens or hundreds of appearances.",
+          "Studios released a steady stream of shorts with recurring stars, which is why so many characters from this era have dozens or hundreds of appearances. Chase cartoons also made stars of their [comic pursuers](/categories/cartoon-villains), such as Wile E. Coyote and Sylvester.",
         ],
       },
       {
         heading: "Why the era faded",
         paragraphs: [
-          "By the late 1950s, television was changing the business. Theatrical shorts were expensive to make, and audiences increasingly watched entertainment at home. MGM closed its cartoon studio in 1957, and Hanna and Barbera went on to make cartoons for television, starting with characters such as Huckleberry Hound and Yogi Bear (1958) and later The Flintstones (1960).",
-          "There is no official end date for the golden age. This site uses 1960 as the cutoff for classic characters, a simple, checkable rule explained on the classic characters page.",
+          "By the late 1950s, television was changing the business. Theatrical shorts were expensive to make, and audiences increasingly watched entertainment at home. MGM closed its cartoon studio in 1957, and Hanna and Barbera went on to make cartoons for television, starting with characters such as Huckleberry Hound and Yogi Bear (1958) and later The Flintstones (1960). Their story continues on our [TV cartoon characters](/categories/tv-cartoon-characters) page.",
+          "There is no official end date for the golden age. This site uses 1960 as the cutoff for classic characters, a simple, checkable rule explained on the [classic characters page](/categories/classic-cartoon-characters).",
         ],
       },
     ],
-    related: ["classic-cartoon-characters", "animal-cartoon-characters"],
+    related: ["classic-cartoon-characters", "cartoon-villains", "tv-cartoon-characters"],
   },
   {
     slug: "why-cartoon-characters-wear-gloves",
     title: "Why Do So Many Cartoon Characters Wear White Gloves?",
     seoTitle: "Why Do So Many Cartoon Characters Wear White Gloves?",
     description:
-      "From readable hands to faster animation, the practical reasons classic cartoon characters wear white gloves, plus the cultural history animation historians point to.",
+      "Why classic cartoon characters wear white gloves: readable hands, faster animation, humanlike animals, and the cultural history historians point to.",
     published: "2026-12-30",
     readMinutes: 4,
     tag: "Character design",
@@ -156,7 +158,7 @@ export const posts: Post[] = [
       {
         heading: "1. Hands you can actually see",
         paragraphs: [
-          "Many early cartoon characters had solid black bodies, a design that was quick to draw and read clearly on screen. The problem: black hands in front of a black body disappear. White gloves keep the hands visible, which matters because so much cartoon acting happens through gestures.",
+          "Many [early cartoon characters](/categories/classic-cartoon-characters) had solid black bodies, a design that was quick to draw and read clearly on screen. The problem: black hands in front of a black body disappear. White gloves keep the hands visible, which matters because so much cartoon acting happens through gestures.",
           "This was especially important in black-and-white films, where contrast was the only way to separate shapes.",
         ],
       },
@@ -170,7 +172,7 @@ export const posts: Post[] = [
       {
         heading: "3. Making animals feel more human",
         paragraphs: [
-          "Gloves also turn paws into hands. A mouse or rabbit wearing gloves reads as a character who walks, talks, and acts like a person, which supports the anthropomorphic style our animal characters page describes.",
+          "Gloves also turn paws into hands. A mouse or rabbit wearing gloves reads as a character who walks, talks, and acts like a person, which supports the anthropomorphic style our [animal characters page](/categories/animal-cartoon-characters) describes.",
         ],
       },
       {
@@ -183,7 +185,7 @@ export const posts: Post[] = [
       {
         heading: "What it means for your own designs",
         paragraphs: [
-          "If you are designing a character, gloves are a tool, not a requirement. Ask what problem they solve: readability against the body, simpler drawings, or a more humanlike feel. Our step-by-step design guide covers how to make choices like this deliberately.",
+          "If you are designing a character, gloves are a tool, not a requirement. Ask what problem they solve: readability against the body, simpler drawings, or a more humanlike feel. Our [step-by-step character design guide](/guides/how-to-create-a-cartoon-character) covers how to make choices like this deliberately.",
         ],
       },
     ],

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import MailtoForm from "@/components/MailtoForm";
+import RichText from "@/components/RichText";
 import { HillsBand } from "@/components/Art";
 import { buildMetadata, webPageSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -12,12 +13,13 @@ const title = "Contact Us";
 const description =
   "Contact Cartoon Characters to report a correction, suggest a character for the directory, or ask a privacy question.";
 
-export const metadata = buildMetadata({ title, description, path: "/contact" });
+export const metadata = buildMetadata({ title, description, path: "/contact", image: contactImage, imageAlt: "Our robot mascot carrying envelopes" });
 
 const reasons = [
   { title: "Corrections", text: "The character's name, what is wrong, and, if possible, a reliable source." },
   { title: "Suggestions", text: "The character's name and where they first appeared." },
-  { title: "Privacy questions", text: "Check the Privacy Policy first; it may already answer your question." },
+  { title: "Privacy questions", text: "Check the [Privacy Policy](/privacy-policy) first; it may already answer your question." },
+  { title: "General questions", text: "Many are already answered in our [FAQ](/faq) and on our [About](/about) page." },
 ];
 
 export default function ContactPage() {
@@ -41,7 +43,7 @@ export default function ContactPage() {
       <div className="container-page relative z-10 -mt-16 grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
         <aside className="space-y-4">
           <div className="rounded-[var(--radius-card)] border border-stone bg-paper p-6 shadow-[var(--shadow-soft)]">
-            <Image src={contactImage} alt="" priority sizes="320px" className="h-auto w-full rounded-2xl border border-stone" />
+            <Image src={contactImage} alt="Our original robot mascot carrying a stack of envelopes with hearts" priority sizes="320px" className="h-auto w-full rounded-2xl border border-stone" />
             <p className="mt-4 font-display text-xl font-semibold">Email us</p>
             {email ? (
               <a href={`mailto:${email}`} className="text-link mt-1 inline-block break-all">{email}</a>
@@ -53,7 +55,7 @@ export default function ContactPage() {
             {reasons.map((r) => (
               <li key={r.title} className="rounded-2xl border border-stone bg-paper p-4">
                 <p className="font-semibold">{r.title}</p>
-                <p className="mt-0.5 text-sm text-muted">{r.text}</p>
+                <p className="mt-0.5 text-sm text-muted"><RichText text={r.text} /></p>
               </li>
             ))}
           </ul>

@@ -37,7 +37,7 @@ npm test             # unit tests for finder logic, content, and consent (node:t
 app/                 Routes, layout, sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg
   categories/[slug]/ Five statically generated category pages (unknown slugs return 404)
   guides/...         Character design guide
-components/          Header, MobileNav, Footer, CharacterFinder, CookieConsent, ConsentGate, Breadcrumbs, ...
+components/          Header, MobileNav, Footer, CharacterFinder, CookieConsent, Breadcrumbs, RichText, ...
 data/                characters.ts (dataset), categories.ts (page content), faqs.ts
 lib/                 finder.ts (filter + category rules), seo.ts (metadata + JSON-LD), consent.ts, site-config.ts
 types/               Shared TypeScript types
@@ -50,7 +50,7 @@ tests/               node:test unit tests
 
 **Add a category**: add a slug to `CategorySlug` in `types/index.ts`, a rule to `categoryRules` and `categoryOrder` in `lib/finder.ts`, and content to `data/categories.ts`. The page, sitemap entry, footer link, and finder filter are generated from these.
 
-**Add analytics later**: add the service name to `optionalServices` in `lib/site-config.ts`, wrap its `<Script>` in `<ConsentGate category="analytics">` so it only loads after consent, bump `CONSENT_VERSION` in `lib/consent.ts` so visitors are asked again, and update the Privacy and Cookie policies.
+**Add analytics later**: add the service name to `optionalServices` in `lib/site-config.ts`, load its script only when the visitor has accepted that category (read the saved choice with `parseConsent(getConsentSnapshot())` from `lib/consent.ts`), bump `CONSENT_VERSION` so visitors are asked again, and update the Privacy and Cookie policies.
 
 ## Pages and design system
 
@@ -64,9 +64,13 @@ tests/               node:test unit tests
 ## Header, search, and theme
 
 - **Header** (`components/Header.tsx`): sticky. On 1024px and wider it shows the logo, nav, search and theme toggle. Between 768 and 1023px, the nav moves into the menu. Below 768px, the nav, search and toggle are all in the menu (`components/MobileNav.tsx`). Navigation items are set in `mainNav` in `lib/site-config.ts`, and the active page gets a teal pill (`components/NavLinks.tsx`).
-- **Header search** (`components/HeaderSearch.tsx`) does no searching itself. It sends the query to the existing homepage Character Finder via `/?q=...#finder`, and `components/FinderFromUrl.tsx` pre-fills the finder with it.
+- **Header search** (`components/HeaderSearch.tsx`) does no searching itself. It sends the query to the Character Finder (`/character-finder?q=...`), which reads it via `components/FinderFromUrl.tsx`. The finder also accepts `category`, `role`, `kind`, `medium`, `audience`, `sort` and `c` (open a character).
 - **Theme**: colors are CSS variables in `app/globals.css` (`:root` for light, `[data-theme="dark"]` for dark). A tiny inline script in `app/layout.tsx` applies the saved or system theme before first paint, so the page never flashes the wrong theme. The choice is stored in `localStorage` under `cc-theme` (documented in the Privacy and Cookie policies). Use `dark:` utilities for one-off dark-mode tweaks.
-- **Heading font**: Fraunces, via `next/font`. It's downloaded at build time and served from this site, so the build needs internet access the first time.
+- **Heading font**: Fredoka, via `next/font`. It is downloaded at build time and served from this site, so the build needs internet access the first time.
+
+## Internal links in content
+
+Article, category and FAQ text in `data/` can contain internal links written as `[anchor text](/path)`. `components/RichText.tsx` renders them as links, and `plainText()` in `lib/links.ts` strips them for structured data. A unit test checks that every such link points to a real page.
 
 ## Images
 

@@ -13,7 +13,7 @@ const title = "About Us";
 const description =
   "About Cartoon Characters: an independent guide to famous cartoon characters, how the directory is compiled, and our editorial standards.";
 
-export const metadata = buildMetadata({ title, description, path: "/about" });
+export const metadata = buildMetadata({ title, description, path: "/about", image: aboutImage, imageAlt: "Our original mascots climbing out of an open sketchbook" });
 
 const pillars = [
   { title: "Our mission", text: "Make reliable facts about famous cartoon characters quick to find and easy to compare." },
@@ -97,7 +97,9 @@ export default function AboutPage() {
             <p>
               {siteConfig.name} is an independent informational website. It offers a free{" "}
               <Link href={FINDER_PATH}>Character Finder</Link> covering {characters.length} well-known characters,
-              category guides, and a guide to designing your own character. There are no accounts, no paywalls, and
+              <Link href="/categories">category guides</Link>, a <Link href="/blog">blog</Link> about animation history, and a{" "}
+              <Link href="/guides/how-to-create-a-cartoon-character">guide to designing your own character</Link>. Common
+              questions are answered in our <Link href="/faq">FAQ</Link>. There are no accounts, no paywalls, and
               currently no advertising or analytics.
             </p>
             <h2>What this site is not</h2>
