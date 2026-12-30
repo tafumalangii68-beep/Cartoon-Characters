@@ -6,7 +6,7 @@
 export const siteConfig = {
   name: "Cartoon Characters",
   /** Canonical origin. No trailing slash. Hostnames are case-insensitive, so it is stored in lowercase. */
-  url: "https://cartooncharacters.com",
+  url: "https://cartooncharactershub.com",
   locale: "en_US",
   language: "en",
   tagline: "Search and explore famous cartoon characters",

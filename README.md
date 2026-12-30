@@ -1,6 +1,6 @@
 # Cartoon Characters
 
-A static, SEO-focused Next.js website for **https://cartooncharacters.com**: a client-side Character Finder (search and filter a curated directory of famous cartoon characters), five category pages, a character design guide, an FAQ page, and the trust and legal pages.
+A static, SEO-focused Next.js website for **https://cartooncharactershub.com** (no www): a client-side Character Finder (search and filter a curated directory of famous cartoon characters), five category pages, a character design guide, an FAQ page, and the trust and legal pages.
 
 - No `.env` files, environment variables, API keys, database, accounts, or custom backend.
 - Every page is prerendered at build time. The only client-side JavaScript is the finder, the mobile menu, the cookie banner and settings, and the contact form helper.

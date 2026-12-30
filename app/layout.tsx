@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   formatDetection: { telephone: false, email: false, address: false },
+  // Google Search Console ownership verification.
+  verification: { google: "1Q9N2CWoyXAnO-Q-bMeXn1MhbB45i1suPZNHZvXYx2c" },
 };
 
 export const viewport: Viewport = {
