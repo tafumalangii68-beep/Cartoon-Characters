@@ -16,7 +16,7 @@ export const siteConfig = {
    * LAUNCH REQUIREMENT: set the owner's real contact email before publishing.
    * While this is empty, the contact page explains that no email has been published yet.
    */
-  contactEmail: "" as string,
+  contactEmail: "worldwebsites906@gmail.com" as string,
   /** Date the content was last reviewed (YYYY-MM-DD). Used for the sitemap and legal pages. */
   contentUpdated: "2026-12-30",
   /**
