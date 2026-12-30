@@ -54,23 +54,34 @@ export default function Footer() {
                 An independent guide to famous cartoon characters. Not affiliated with any studio or rights holder.
                 Character names are trademarks of their respective owners.
               </p>
-              {socials.length > 0 && (
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Follow us">
-                  {socials.map((s) => (
-                    <li key={s.network}>
+              {/* Icons with a URL in lib/site-config.ts are links; the rest show as "coming soon". */}
+              <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Follow us">
+                {socialLinks.map((s) => (
+                  <li key={s.network}>
+                    {s.url ? (
                       <a
                         href={s.url}
                         target="_blank"
                         rel="me noopener noreferrer"
                         aria-label={`${siteConfig.name} on ${s.label}`}
-                        className="grid h-9 w-9 place-items-center rounded-full bg-footer-teal text-white transition-transform hover:-translate-y-0.5 [&_svg]:h-4 [&_svg]:w-4"
+                        className="grid h-9 w-9 place-items-center rounded-full bg-footer-teal text-white shadow-[0_2px_0_0_rgba(0,0,0,0.18)] transition-transform hover:-translate-y-0.5 [&_svg]:h-4 [&_svg]:w-4"
                       >
                         <SocialIcon network={s.network} />
                       </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                    ) : (
+                      <span
+                        role="img"
+                        aria-label={`${s.label} (coming soon)`}
+                        title={`${s.label}: coming soon`}
+                        className="grid h-9 w-9 cursor-default place-items-center rounded-full bg-footer-teal/75 text-white [&_svg]:h-4 [&_svg]:w-4"
+                      >
+                        <SocialIcon network={s.network} />
+                      </span>
+                    )}
+                  </li>
+                ))}
+                {socials.length === 0 && <li className="text-xs text-muted">Social pages coming soon</li>}
+              </ul>
             </div>
             {/* Mascot in a round frame */}
             <div aria-hidden="true" className="relative hidden shrink-0 sm:block">
