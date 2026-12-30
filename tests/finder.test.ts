@@ -66,7 +66,7 @@ test("very long queries are truncated safely", () => {
 
 test("regex-like characters in queries are treated literally", () => {
   assert.doesNotThrow(() => filterCharacters(characters, f({ query: "(.*[" })));
-  assert.deepEqual(names(filterCharacters(characters, f({ query: "Mr." }))), ["Mr. Burns"]);
+  assert.deepEqual(names(filterCharacters(characters, f({ query: "Mr." }))), ["Mr. Burns", "Mr. Incredible"]);
 });
 
 test("era filter uses inclusive decade bounds", () => {

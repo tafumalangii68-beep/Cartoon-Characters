@@ -29,6 +29,7 @@ export const mediumLabels: Record<OriginMedium, string> = {
   "feature-film": "Animated feature film",
   "tv-series": "TV series",
   "comic-strip": "Comic strip",
+  "comic-book": "Comic book",
   book: "Book",
 };
 

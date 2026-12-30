@@ -14,6 +14,7 @@ export type OriginMedium =
   | "feature-film"
   | "tv-series"
   | "comic-strip"
+  | "comic-book"
   | "book";
 
 /** The general audience the debut work was made for. */

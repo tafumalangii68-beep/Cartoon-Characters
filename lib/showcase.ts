@@ -94,13 +94,13 @@ export const VILLAIN_TYPES: { key: string; label: string; description: string; i
     key: "pursuers",
     label: "Comic pursuers",
     description: "Chase the hero, always fail, and often win the audience's sympathy.",
-    ids: ["elmer-fudd", "sylvester", "wile-e-coyote"],
+    ids: ["elmer-fudd", "sylvester", "wile-e-coyote", "gossamer"],
   },
   {
     key: "schemers",
     label: "Schemers",
     description: "Hatch elaborate plans that collapse through bad luck or incompetence.",
-    ids: ["boris-badenov", "natasha-fatale", "dick-dastardly", "plankton", "mr-burns"],
+    ids: ["boris-badenov", "natasha-fatale", "dick-dastardly", "plankton", "mr-burns", "marvin-the-martian"],
   },
   {
     key: "dramatic",
@@ -132,6 +132,7 @@ export const SIDEKICK_PARTNERS: Record<string, { partner: string; side: "hero" |
   mushu: { partner: "Mulan", side: "hero", dynamic: "Self-appointed guardian" },
   "patrick-star": { partner: "SpongeBob SquarePants", side: "hero", dynamic: "Best friend and neighbor" },
   "morty-smith": { partner: "Rick Sanchez", side: "hero", dynamic: "Reluctant co-adventurer" },
+  "mike-wazowski": { partner: "Sulley", side: "hero", dynamic: "Best friend and work partner" },
 };
 
 /** Characters picked for the homepage. An editorial selection spanning eras and media, not a popularity ranking. */

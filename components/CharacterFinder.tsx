@@ -384,7 +384,7 @@ function DetailPanel({
           ["Debut", `${c.year} · ${mediumLabels[c.medium]}`],
           ...(c.creators ? [["Created by", c.creators.join(", ")]] : []),
           ["Studio / company", c.company],
-          ["Type", c.species ? `${c.species} (${kindLabels[c.kind].split(" ")[0].toLowerCase()})` : kindLabels[c.kind]],
+          ["Type", c.species ? (c.kind === "animal" ? `${c.species} (animal)` : c.species) : kindLabels[c.kind]],
           ["Made for", audienceLabels[c.audience]],
         ].map(([term, value]) => (
           <div key={String(term)} className="grid grid-cols-[7.5rem_1fr] gap-2 px-3 py-2">

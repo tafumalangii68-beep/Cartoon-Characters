@@ -8,7 +8,7 @@ import type { Character } from "@/types";
 export type ArtKind =
   | "cat" | "mouse" | "dog" | "canine" | "duck" | "rabbit" | "pig" | "bird" | "bear" | "squirrel"
   | "moose" | "lion" | "bug" | "mammal" | "sea-sponge" | "starfish" | "octopus" | "crab" | "tiny"
-  | "person" | "magic";
+  | "person" | "magic" | "alien" | "monster" | "ghost" | "princess" | "superhero" | "fairy" | "mermaid";
 
 const RULES: [RegExp, ArtKind][] = [
   [/cat/i, "cat"], [/mouse/i, "mouse"], [/coyote/i, "canine"], [/dog/i, "dog"], [/duck/i, "duck"],
@@ -16,12 +16,15 @@ const RULES: [RegExp, ArtKind][] = [
   [/squirrel/i, "squirrel"], [/moose/i, "moose"], [/lion/i, "lion"], [/cricket/i, "bug"], [/sponge/i, "sea-sponge"],
   [/starfish/i, "starfish"], [/octopus/i, "octopus"], [/crab/i, "crab"], [/plankton/i, "tiny"],
   [/meerkat|warthog|aardvark|monkey/i, "mammal"],
+  // Non-animal types (checked after animals, so "Mouse (superhero)" stays a mouse)
+  [/alien/i, "alien"], [/monster|ogre/i, "monster"], [/ghost/i, "ghost"], [/mermaid/i, "mermaid"],
+  [/princess/i, "princess"], [/superhero/i, "superhero"], [/^fairy/i, "fairy"],
 ];
 
 export function artKind(c: Character): ArtKind {
+  for (const [re, k] of RULES) if (re.test(c.species ?? "")) return k;
   if (c.kind === "human") return "person";
   if (c.kind === "other") return "magic";
-  for (const [re, k] of RULES) if (re.test(c.species ?? "")) return k;
   return "mammal";
 }
 
@@ -253,6 +256,89 @@ function Art({ kind }: { kind: ArtKind }) {
           <ellipse cx="23" cy="56" rx="4" ry="6" fill="#f2c9a0" {...s} />
           <ellipse cx="77" cy="56" rx="4" ry="6" fill="#f2c9a0" {...s} />
           <Face y={55} gap={10} />
+        </g>
+      );
+    case "alien":
+      return (
+        <g>
+          <path d="M38 24l-8-14M62 24l8-14" stroke={L} strokeWidth={W} strokeLinecap="round" />
+          <circle cx="30" cy="9" r="4" fill="#f5c542" stroke={L} strokeWidth="2.4" />
+          <circle cx="70" cy="9" r="4" fill="#f5c542" stroke={L} strokeWidth="2.4" />
+          <path d="M50 20c18 0 30 12 30 30 0 18-14 34-30 34S20 68 20 50c0-18 12-30 30-30z" fill="#8fd16e" {...s} />
+          <ellipse cx="38" cy="50" rx="8" ry="10" fill={L} />
+          <ellipse cx="62" cy="50" rx="8" ry="10" fill={L} />
+          <circle cx="35" cy="46" r="2.4" fill="#fff" /><circle cx="59" cy="46" r="2.4" fill="#fff" />
+          <path d="M43 70q7 5 14 0" stroke={L} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+        </g>
+      );
+    case "monster":
+      return (
+        <g>
+          <path d="M30 30l-6-16 14 8M70 30l6-16-14 8" fill="#fff4d6" {...s} />
+          <path d="M50 22c20 0 32 14 32 32 0 20-14 32-32 32S18 74 18 54c0-18 12-32 32-32z" fill="#f29b48" {...s} />
+          <circle cx="38" cy="48" r="8" fill="#fff" stroke={L} strokeWidth="2.4" />
+          <circle cx="62" cy="48" r="8" fill="#fff" stroke={L} strokeWidth="2.4" />
+          <circle cx="39" cy="49" r="3.6" fill={L} /><circle cx="61" cy="49" r="3.6" fill={L} />
+          <path d="M34 66c10 8 22 8 32 0" fill="#7a2f1a" {...s} />
+          <path d="M40 66l3 5 3-4M54 67l3 4 3-5" fill="#fff" stroke={L} strokeWidth="1.6" />
+        </g>
+      );
+    case "ghost":
+      return (
+        <g>
+          <path d="M24 84V46c0-16 12-28 26-28s26 12 26 28v38l-7-6-6 6-7-6-6 6-7-6-6 6z" fill="#ffffff" {...s} />
+          <ellipse cx="41" cy="48" rx="4" ry="5.5" fill={L} />
+          <ellipse cx="59" cy="48" rx="4" ry="5.5" fill={L} />
+          <ellipse cx="50" cy="62" rx="5" ry="4" fill={L} />
+          <ellipse cx="34" cy="56" rx="4" ry="2.6" fill="#f49aa0" opacity="0.5" />
+          <ellipse cx="66" cy="56" rx="4" ry="2.6" fill="#f49aa0" opacity="0.5" />
+        </g>
+      );
+    case "princess":
+      return (
+        <g>
+          <path d="M22 60c-4-26 10-40 28-40s32 14 28 40l-4 24H26z" fill="#c9893f" {...s} />
+          <circle cx="50" cy="56" r="24" fill="#f2c9a0" {...s} />
+          <path d="M28 48c4-12 14-18 22-18s18 6 22 18c-8-2-16-6-22-12-6 6-14 10-22 12z" fill="#c9893f" {...s} />
+          <path d="M34 30l4-14 6 8 6-12 6 12 6-8 4 14z" fill="#f5c542" {...s} />
+          <circle cx="50" cy="18" r="2.4" fill="#e5374b" />
+          <g transform="translate(0 4)"><Face y={54} gap={9} /></g>
+        </g>
+      );
+    case "superhero":
+      return (
+        <g>
+          <path d="M18 92c2-22 14-30 32-30s30 8 32 30z" fill="#e5374b" {...s} />
+          <circle cx="50" cy="46" r="24" fill="#f2c9a0" {...s} />
+          <path d="M26 40c2-14 12-22 24-22s22 8 24 22c-10-6-38-6-48 0z" fill="#3a3a5a" {...s} />
+          <path d="M28 46c6-4 16-4 22 0 6-4 16-4 22 0-2 6-8 9-14 8-4 0-6-3-8-3s-4 3-8 3c-6 1-12-2-14-8z" fill="#2f7fd8" {...s} />
+          <circle cx="40" cy="47" r="2.6" fill="#fff" /><circle cx="60" cy="47" r="2.6" fill="#fff" />
+          <path d="M43 58q7 5 14 0" stroke={L} strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <path d="M42 74l8 8 8-8-8-6z" fill="#f5c542" stroke={L} strokeWidth="2" />
+        </g>
+      );
+    case "fairy":
+      return (
+        <g>
+          <ellipse cx="26" cy="46" rx="16" ry="22" fill="#cdeefc" stroke={L} strokeWidth="2.4" opacity="0.95" />
+          <ellipse cx="74" cy="46" rx="16" ry="22" fill="#cdeefc" stroke={L} strokeWidth="2.4" opacity="0.95" />
+          <path d="M36 92l6-24h16l6 24z" fill="#f49ac1" {...s} />
+          <circle cx="50" cy="48" r="20" fill="#f2c9a0" {...s} />
+          <path d="M30 44c2-12 10-18 20-18s18 6 20 18c-6-2-14-6-20-10-6 4-14 8-20 10z" fill="#8a5a3b" {...s} />
+          <g transform="translate(0 -4)"><Face y={54} gap={8} /></g>
+          <path d="M78 70l8-14" stroke={L} strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M86 52l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fbd96a" />
+        </g>
+      );
+    case "mermaid":
+      return (
+        <g>
+          <path d="M40 60c-4 14 0 24 10 30-10 0-18 4-20 6 10-2 22-2 30 0-2-2-6-4-10-6 10-6 14-16 10-30z" fill="#8a6fd6" {...s} />
+          <path d="M24 56c-2-24 10-38 26-38s28 14 26 38l-6 10H30z" fill="#6b4a2b" {...s} />
+          <circle cx="50" cy="46" r="21" fill="#f2c9a0" {...s} />
+          <g transform="translate(0 -8)"><Face y={54} gap={8} /></g>
+          <circle cx="20" cy="30" r="3" fill="#bfe0ff" stroke={L} strokeWidth="1.6" />
+          <circle cx="82" cy="22" r="4" fill="#bfe0ff" stroke={L} strokeWidth="1.6" />
         </g>
       );
     case "magic":
