@@ -95,7 +95,14 @@ export interface FinderFilters {
   medium: OriginMedium | "";
   era: EraId | "";
   audience: Audience | "";
+  /** A–Z filter: first letter of the name (ignoring a leading "The"), or "" for all. */
+  letter: string;
   sort: SortOrder;
+}
+
+/** First letter used for A–Z browsing. "The Grinch" files under G. */
+export function indexLetter(name: string): string {
+  return normalizeText(name.replace(/^the\s+/i, "")).charAt(0).toUpperCase();
 }
 
 export const emptyFilters: FinderFilters = {
@@ -106,6 +113,7 @@ export const emptyFilters: FinderFilters = {
   medium: "",
   era: "",
   audience: "",
+  letter: "",
   sort: "oldest",
 };
 
@@ -141,6 +149,7 @@ export function matchesFilters(c: Character, f: FinderFilters): boolean {
   if (f.role && !c.roles.includes(f.role)) return false;
   if (f.medium && c.medium !== f.medium) return false;
   if (f.audience && c.audience !== f.audience) return false;
+  if (f.letter && indexLetter(c.name) !== f.letter) return false;
   if (f.era) {
     const era = eras.find((e) => e.id === f.era);
     if (era && (c.year < era.from || c.year > era.to)) return false;
@@ -166,7 +175,7 @@ export function filterCharacters(list: Character[], f: FinderFilters): Character
 }
 
 export function hasActiveFilters(f: FinderFilters): boolean {
-  return Boolean(f.query.trim() || f.category || f.kind || f.role || f.medium || f.era || f.audience);
+  return Boolean(f.query.trim() || f.category || f.kind || f.role || f.medium || f.era || f.audience || f.letter);
 }
 
 /** Human-readable explanation of why a character matched the current filters. */
@@ -178,5 +187,6 @@ export function explainMatch(c: Character, f: FinderFilters): string[] {
   if (f.role) reasons.push(`role: ${roleLabels[f.role].toLowerCase()}`);
   if (f.medium) reasons.push(`debuted in a ${mediumLabels[c.medium].toLowerCase()}`);
   if (f.audience) reasons.push(`audience: ${audienceLabels[c.audience].toLowerCase()}`);
+  if (f.letter) reasons.push(`name starts with ${f.letter}`);
   return reasons;
 }

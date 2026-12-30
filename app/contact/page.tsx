@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import contactImage from "@/public/images/contact-envelope.webp";
-import LegalPage from "@/components/LegalPage";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
 import MailtoForm from "@/components/MailtoForm";
-import { buildMetadata } from "@/lib/seo";
+import { HillsBand } from "@/components/Art";
+import { buildMetadata, webPageSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import contactImage from "@/public/images/contact-envelope.webp";
 
 const title = "Contact Us";
 const description =
@@ -12,45 +14,66 @@ const description =
 
 export const metadata = buildMetadata({ title, description, path: "/contact" });
 
+const reasons = [
+  { title: "Corrections", text: "The character's name, what is wrong, and, if possible, a reliable source." },
+  { title: "Suggestions", text: "The character's name and where they first appeared." },
+  { title: "Privacy questions", text: "Check the Privacy Policy first; it may already answer your question." },
+];
+
 export default function ContactPage() {
   const email = siteConfig.contactEmail;
   return (
-    <LegalPage title={title} description={description} path="/contact" showUpdated={false}
-      intro="Found a mistake, want to suggest a character, or have a question about privacy? Email us.">
-      <Image
-        src={contactImage}
-        alt=""
-        priority
-        sizes="280px"
-        className="h-auto w-[220px] rounded-[var(--radius-card)] border border-stone sm:float-right sm:ml-6 sm:w-[280px]"
-      />
-      {email ? (
-        <>
-          <p>
-            Email: <a href={`mailto:${email}`}>{email}</a>
+    <>
+      <JsonLd data={webPageSchema({ title, description, path: "/contact" })} />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#dcebf8] via-[#eef4ee] to-cream pb-24 dark:from-[#1a2632] dark:via-[#171d1a] dark:to-cream">
+        <HillsBand className="absolute inset-x-0 bottom-0 h-24 w-full" />
+        <div aria-hidden="true" className="absolute left-[10%] top-10 h-10 w-24 rounded-full bg-white/80 dark:bg-white/10" />
+        <div aria-hidden="true" className="absolute left-[14%] top-6 h-12 w-12 rounded-full bg-white/80 dark:bg-white/10" />
+        <div className="container-page relative pt-10 text-center">
+          <div className="flex justify-center"><Breadcrumbs crumbs={[{ name: "Contact Us", path: "/contact" }]} /></div>
+          <h1 className="mt-4 text-4xl sm:text-5xl">Contact Us</h1>
+          <p className="mx-auto mt-3 max-w-xl text-lg text-muted">
+            Have a question, a correction, or a character suggestion? We&apos;d love to hear from you.
           </p>
-          <p>
-            You can also use the form below to prepare an email. It opens a draft in your own email app; nothing is
-            sent through this website.
-          </p>
-          <MailtoForm email={email} />
-        </>
-      ) : (
-        <p className="rounded-lg border border-stone bg-sand p-4">
-          A contact email address has not been published yet. It will appear on this page before the site launches.
-        </p>
-      )}
+        </div>
+      </section>
 
-      <h2>What to include</h2>
-      <ul>
-        <li><strong>Corrections:</strong> the character&apos;s name, what is wrong, and, if possible, a reliable source.</li>
-        <li><strong>Suggestions:</strong> the character&apos;s name and where they first appeared.</li>
-        <li><strong>Privacy questions:</strong> see the <Link href="/privacy-policy">Privacy Policy</Link> first; it may already answer your question.</li>
-      </ul>
-      <p>
-        Please do not send sensitive personal information. We are a small independent site and cannot promise a
-        reply to every message.
-      </p>
-    </LegalPage>
+      <div className="container-page relative z-10 -mt-16 grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <aside className="space-y-4">
+          <div className="rounded-[var(--radius-card)] border border-stone bg-paper p-6 shadow-[var(--shadow-soft)]">
+            <Image src={contactImage} alt="" priority sizes="320px" className="mx-auto h-auto w-56 animate-float rounded-2xl" />
+            <p className="mt-4 font-display text-xl font-semibold">Email us</p>
+            {email ? (
+              <a href={`mailto:${email}`} className="text-link mt-1 inline-block break-all">{email}</a>
+            ) : (
+              <p className="mt-1 text-sm text-muted">A contact email address has not been published yet. It will appear here before the site launches.</p>
+            )}
+          </div>
+          <ul className="space-y-3">
+            {reasons.map((r) => (
+              <li key={r.title} className="rounded-2xl border border-stone bg-paper p-4">
+                <p className="font-semibold">{r.title}</p>
+                <p className="mt-0.5 text-sm text-muted">{r.text}</p>
+              </li>
+            ))}
+          </ul>
+        </aside>
+
+        <div className="rounded-[var(--radius-card)] border border-stone bg-paper p-6 shadow-[var(--shadow-lift)] sm:p-8">
+          <h2 className="text-2xl">Send a message</h2>
+          <p className="mt-1 text-sm text-muted">
+            The form opens a draft in your own email app; nothing is sent through this website. Please don&apos;t
+            include sensitive personal information.
+          </p>
+          <div className="mt-6">
+            <MailtoForm email={email} />
+          </div>
+          <p className="mt-6 border-t border-stone pt-4 text-sm text-muted">
+            We are a small independent site and cannot promise a reply to every message. See the{" "}
+            <Link href="/privacy-policy" className="text-link">Privacy Policy</Link> for how we handle emails.
+          </p>
+        </div>
+      </div>
+    </>
   );
 }

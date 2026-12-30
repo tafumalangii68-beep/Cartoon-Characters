@@ -12,7 +12,7 @@ export const metadata = buildMetadata({ title, description, path: "/terms-and-co
 
 export default function TermsPage() {
   return (
-    <LegalPage title={title} description={description} path="/terms-and-conditions"
+    <LegalPage icon="terms" title={title} description={description} path="/terms-and-conditions"
       intro="By using this website you agree to these terms. If you do not agree, please do not use the site.">
       <h2>1. About the site</h2>
       <p>

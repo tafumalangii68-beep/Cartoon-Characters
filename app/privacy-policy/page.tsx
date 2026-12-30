@@ -15,7 +15,7 @@ export const metadata = buildMetadata({ title, description, path: "/privacy-poli
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title={title} description={description} path="/privacy-policy"
+    <LegalPage icon="privacy" title={title} description={description} path="/privacy-policy"
       intro="Short version: we do not ask for, collect, or sell personal information. Your searches stay in your browser.">
       <h2>Who we are</h2>
       <p>

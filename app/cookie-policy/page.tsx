@@ -13,7 +13,7 @@ export const metadata = buildMetadata({ title, description, path: "/cookie-polic
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage title={title} description={description} path="/cookie-policy"
+    <LegalPage icon="cookies" title={title} description={description} path="/cookie-policy"
       intro="This site uses no tracking cookies. It stores small items in your browser only to remember your cookie choice and, if you change it, your theme.">
       <h2>What cookies and browser storage are</h2>
       <p>

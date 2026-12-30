@@ -4,59 +4,65 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Design tokens. Brand: warm cream, charcoal, one muted teal accent.
+ * Design tokens. Brand: dark teal #17685D, mint #DDEDE0, cream #FBF8ED,
+ * sage #9ABBA6, charcoal #202522, white.
  * Raw values live on :root / [data-theme="dark"]; Tailwind utilities reference them,
  * so every bg-*, text-*, border-* class switches theme automatically.
  * All text colors meet WCAG AA contrast on the backgrounds they are used on.
  */
 :root {
-  --cream: #f8f6f0;        /* page background */
+  --cream: #fbf8ed;        /* page background */
   --paper: #ffffff;        /* cards, inputs, menus */
-  --sand: #f1ede4;         /* alternate sections, hover */
-  --stone: #e5e0d6;        /* borders */
-  --stone-dark: #cdc6ba;   /* input borders */
-  --muted: #5d5850;        /* secondary text, 6.4:1 on cream */
-  --ink: #242424;          /* primary text, charcoal */
-  --accent: #2f6b64;       /* teal for text and links, 5.8:1 on cream */
-  --accent-dark: #24524d;  /* link hover */
-  --accent-solid: #2f6b64; /* teal fills behind white text */
-  --accent-solid-hover: #24524d;
-  --accent-soft: #e3eeeb;
+  --sand: #f3efe1;         /* alternate sections, hover */
+  --mint: #ddede0;
+  --sage: #9abba6;
+  --stone: #e6e0cf;        /* borders */
+  --stone-dark: #cfc7b2;   /* input borders */
+  --muted: #565c57;        /* secondary text, 6.5:1 on cream */
+  --ink: #202522;          /* primary text, charcoal */
+  --accent: #17685d;       /* teal for text and links, 6.2:1 on cream */
+  --accent-dark: #0f4f46;
+  --accent-solid: #17685d; /* teal fills behind white text, 6.4:1 */
+  --accent-solid-hover: #11554c;
+  --accent-soft: #ddede0;
   --danger: #a3332b;
-  /* Footer palette */
   --footer-bg: #fbf8ed;
-  --footer-teal: #17685d;  /* white text on this is 6.4:1 */
+  --footer-teal: #17685d;
   --footer-mint: #ddede0;
   --footer-divider: #e8e1cf;
   --hill-back: #e6efe0;
   --hill-front: #d3e5d4;
   --bush: #86b394;
   --bush-dark: #62997a;
+  --shadow-color: 32 37 34;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --cream: #1a1917;
-  --paper: #232120;
-  --sand: #2a2826;
-  --stone: #393532;
-  --stone-dark: #4d4843;
-  --muted: #b9b2a6;        /* 8.2:1 on dark background */
-  --ink: #f3eee4;          /* soft cream text */
-  --accent: #7dc2b8;       /* lighter teal for contrast on charcoal, 8.4:1 */
-  --accent-dark: #9bd3ca;
-  --accent-solid: #2f6b64; /* white text on this is 6.1:1 */
-  --accent-solid-hover: #3a8077;
-  --accent-soft: #1e3431;
+  --cream: #151917;
+  --paper: #1e2320;
+  --sand: #242a27;
+  --mint: #1f3a34;
+  --sage: #557263;
+  --stone: #333b36;
+  --stone-dark: #48514b;
+  --muted: #b2bab4;        /* 8.6:1 on dark background */
+  --ink: #eef1ea;
+  --accent: #7cc7b9;       /* lighter teal for contrast on charcoal, 9:1 */
+  --accent-dark: #a2dace;
+  --accent-solid: #17685d;
+  --accent-solid-hover: #1f8173;
+  --accent-soft: #1f3a34;
   --danger: #f08b80;
-  --footer-bg: #1f1e1c;
+  --footer-bg: #1a1f1c;
   --footer-teal: #17685d;
-  --footer-mint: #1f3a35;
-  --footer-divider: #3a3632;
-  --hill-back: #232c28;
-  --hill-front: #26352f;
+  --footer-mint: #1f3a34;
+  --footer-divider: #333b36;
+  --hill-back: #1f2a25;
+  --hill-front: #22322b;
   --bush: #2f5446;
   --bush-dark: #284a3d;
+  --shadow-color: 0 0 0;
   color-scheme: dark;
 }
 
@@ -64,6 +70,8 @@
   --color-cream: var(--cream);
   --color-paper: var(--paper);
   --color-sand: var(--sand);
+  --color-mint: var(--mint);
+  --color-sage: var(--sage);
   --color-stone: var(--stone);
   --color-stone-dark: var(--stone-dark);
   --color-muted: var(--muted);
@@ -84,9 +92,24 @@
   --color-bush-dark: var(--bush-dark);
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-fredoka), "Segoe UI", ui-rounded, system-ui, sans-serif;
 
-  --radius-card: 0.875rem;
+  --radius-card: 1.25rem;
+
+  --shadow-soft: 0 1px 2px rgb(var(--shadow-color) / 0.05), 0 8px 24px -12px rgb(var(--shadow-color) / 0.18);
+  --shadow-lift: 0 2px 4px rgb(var(--shadow-color) / 0.06), 0 18px 40px -18px rgb(var(--shadow-color) / 0.3);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
 }
 
 @layer base {
@@ -102,18 +125,17 @@
     overflow-x: hidden;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
-  /* Editorial display face for page and section headings. */
+  /* Rounded, playful display face for headings. */
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    font-optical-sizing: auto;
+    font-weight: 650;
+    letter-spacing: -0.01em;
   }
   :focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -123,6 +145,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -131,7 +154,7 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 72rem;
+    max-width: 76rem;
     margin-inline: auto;
     padding-inline: 1rem;
   }
@@ -147,17 +170,25 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0.5rem 1.1rem;
-    border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
     font-weight: 600;
     font-size: 0.95rem;
     line-height: 1.2;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     cursor: pointer;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
   .btn-primary {
     background: var(--color-accent-solid);
     color: #fff;
+    box-shadow: 0 3px 0 0 rgb(0 0 0 / 0.18);
   }
   .btn-primary:hover {
     background: var(--color-accent-solid-hover);
@@ -165,10 +196,47 @@
   .btn-secondary {
     background: var(--color-paper);
     color: var(--color-ink);
-    border: 1px solid var(--color-stone-dark);
+    border: 1.5px solid var(--color-stone-dark);
   }
   .btn-secondary:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-stone);
+    background: var(--color-paper);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--color-accent);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-accent-solid);
+    border-color: var(--color-accent-solid);
+    color: #fff;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .field-label {
@@ -180,9 +248,9 @@
   .field {
     width: 100%;
     min-height: 2.75rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--color-stone-dark);
-    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--color-stone-dark);
+    border-radius: 0.85rem;
     background: var(--color-paper);
     color: var(--color-ink);
     font-size: 1rem;
@@ -190,6 +258,9 @@
   .field:focus-visible {
     outline-offset: 0;
     border-color: var(--color-accent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
   }
 
   .card {
@@ -209,6 +280,23 @@
     text-decoration-thickness: 2px;
   }
 
+  /* Decorative surface textures for page themes */
+  .tex-dots {
+    background-image: radial-gradient(rgb(var(--shadow-color) / 0.08) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+  }
+  .tex-halftone {
+    background-image: radial-gradient(rgb(0 0 0 / 0.12) 2px, transparent 2.4px);
+    background-size: 14px 14px;
+  }
+  .tex-paper {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgb(23 104 93 / 0.12) 31px 32px);
+  }
+  .tex-grain {
+    background-image: radial-gradient(rgb(120 90 40 / 0.1) 1px, transparent 1px);
+    background-size: 6px 6px;
+  }
+
   /* Long-form content (guides, legal pages, category write-ups). */
   .prose-content {
     max-width: 46rem;
@@ -219,11 +307,10 @@
     margin-top: 1rem;
   }
   .prose-content h2 {
-    font-size: 1.5rem;
-    line-height: 1.3;
-    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.25;
     margin-top: 2.5rem;
-    letter-spacing: -0.01em;
+    scroll-margin-top: 6rem;
   }
   .prose-content h3 {
     font-size: 1.15rem;
@@ -242,6 +329,9 @@
   }
   .prose-content li + li {
     margin-top: 0.4rem;
+  }
+  .prose-content li::marker {
+    color: var(--color-accent);
   }
   .prose-content a {
     color: var(--color-accent);

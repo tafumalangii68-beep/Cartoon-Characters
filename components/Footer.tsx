@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { categoryList } from "@/data/categories";
-import { footerNav, siteConfig, socialLinks } from "@/lib/site-config";
-import logo from "@/public/images/logo.png";
+import { FINDER_PATH, footerNav, siteConfig, socialLinks } from "@/lib/site-config";
 import mascot from "@/public/images/contact-envelope.webp";
+import BrandLogo from "./BrandLogo";
 import CookieSettingsButton from "./CookieSettingsButton";
 import { BookIcon, Bush, ChevronRight, Clapperboard, Hills, InfoIcon, SocialIcon } from "./FooterArt";
 
@@ -24,7 +24,7 @@ function FooterLink({ href, children }: { href: string; children: ReactNode }) {
 
 function ColumnHeading({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <h2 className="inline-flex items-center gap-2.5 rounded-2xl bg-footer-mint px-4 py-2 font-sans text-lg font-extrabold tracking-tight text-ink">
+    <h2 className="inline-flex items-center gap-2.5 rounded-2xl bg-footer-mint px-4 py-2 text-lg tracking-tight text-ink">
       <span className="text-footer-teal dark:text-accent">{icon}</span>
       {children}
     </h2>
@@ -32,7 +32,7 @@ function ColumnHeading({ icon, children }: { icon: ReactNode; children: ReactNod
 }
 
 const browseLinks = [
-  { label: "Character Finder", href: "/#finder" },
+  { label: "Character Finder", href: FINDER_PATH },
   ...categoryList.map((c) => ({ label: c.h1, href: `/categories/${c.slug}` })),
   { label: "Character Design Guide", href: "/guides/how-to-create-a-cartoon-character" },
 ];
@@ -46,14 +46,7 @@ export default function Footer() {
       <div className="container-page grid gap-10 pb-10 pt-14 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-0">
         {/* Brand */}
         <div className="md:col-span-2 lg:col-span-1 lg:pr-10">
-          <Link
-            href="/"
-            className="inline-flex max-w-full items-center gap-2 rounded-2xl border-[2.5px] border-footer-teal bg-paper py-1.5 pl-1.5 pr-4 shadow-[0_3px_0_0_var(--footer-teal)] transition-transform hover:-translate-y-0.5"
-          >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-footer-teal text-sm font-extrabold text-white">CC</span>
-            <Image src={logo} alt="" width={40} height={40} className="-my-3 h-12 w-12 shrink-0 rounded-full border-[2.5px] border-footer-teal bg-paper" />
-            <span className="whitespace-nowrap font-sans text-lg font-extrabold tracking-tight text-ink sm:text-xl">{siteConfig.name}</span>
-          </Link>
+          <BrandLogo size="lg" />
           <div className="mt-5 flex items-center gap-6 md:gap-10 lg:gap-6">
           <div className="min-w-0 max-w-sm lg:flex-1">
             <p className="max-w-sm text-[0.95rem] leading-relaxed text-muted">

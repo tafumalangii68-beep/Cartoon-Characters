@@ -11,7 +11,7 @@ export const metadata = buildMetadata({ title, description, path: "/disclaimer" 
 
 export default function DisclaimerPage() {
   return (
-    <LegalPage title={title} description={description} path="/disclaimer">
+    <LegalPage icon="disclaimer" title={title} description={description} path="/disclaimer">
       <h2>No affiliation</h2>
       <p>
         {siteConfig.name} is an independent website. It is not affiliated with, sponsored by, or endorsed by any

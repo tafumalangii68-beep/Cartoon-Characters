@@ -6,7 +6,7 @@ import HeaderSearch from "./HeaderSearch";
 import NavLinks from "./NavLinks";
 import ThemeToggle from "./ThemeToggle";
 
-/** Hamburger menu shown below 1024px. On phones it also holds the search box and theme toggle. */
+/** Hamburger menu shown below 1280px. On phones it also holds the search box and theme toggle. */
 export default function MobileNav({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -27,7 +27,7 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -45,7 +45,7 @@ export default function MobileNav({ items }: { items: NavItem[] }) {
       <div
         id={menuId}
         hidden={!open}
-        className="absolute inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-stone bg-cream shadow-lg"
+        className="absolute inset-x-0 top-[4.25rem] z-40 max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-b border-stone bg-cream shadow-lg"
       >
         <div className="container-page space-y-4 py-4">
           <div className="md:hidden">

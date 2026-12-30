@@ -44,20 +44,44 @@ export const socialLinks: { network: "youtube" | "instagram" | "x" | "facebook" 
 export interface NavItem {
   label: string;
   href: string;
+  /** Optional dropdown items (desktop) / nested list (mobile). */
+  children?: NavItem[];
+}
+
+/** URL of the Character Finder. Use `finderUrl()` to build links with a query. */
+export const FINDER_PATH = "/character-finder";
+
+export function finderUrl(params: { q?: string; c?: string; category?: string } = {}): string {
+  const search = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v) search.set(k, v);
+  const qs = search.toString();
+  return qs ? `${FINDER_PATH}?${qs}` : FINDER_PATH;
 }
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Characters", href: "/#finder" },
-  { label: "Categories", href: "/categories" },
-  { label: "About Us", href: "/about" },
-  { label: "FAQs", href: "/faq" },
-  { label: "Contact", href: "/contact" },
+  { label: "Character Finder", href: FINDER_PATH },
+  {
+    label: "Categories",
+    href: "/categories",
+    children: [
+      { label: "All categories", href: "/categories" },
+      { label: "Classic Cartoon Characters", href: "/categories/classic-cartoon-characters" },
+      { label: "Animal Cartoon Characters", href: "/categories/animal-cartoon-characters" },
+      { label: "Cartoon Villains", href: "/categories/cartoon-villains" },
+      { label: "Cartoon Sidekicks", href: "/categories/cartoon-sidekicks" },
+      { label: "TV Cartoon Characters", href: "/categories/tv-cartoon-characters" },
+    ],
+  },
+  { label: "Design Guide", href: "/guides/how-to-create-a-cartoon-character" },
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 export const footerNav: NavItem[] = [
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
+  { label: "FAQ", href: "/faq" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms and Conditions", href: "/terms-and-conditions" },
   { label: "Cookie Policy", href: "/cookie-policy" },

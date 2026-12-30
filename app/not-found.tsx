@@ -1,9 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { UnspooledReelArt } from "@/components/Art";
 import CategoryCards from "@/components/CategoryCards";
+import HeaderSearch from "@/components/HeaderSearch";
 import { categoryOrder } from "@/lib/finder";
-import lostImage from "@/public/images/not-found-lost.webp";
+import { FINDER_PATH } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: { absolute: "Page Not Found | Cartoon Characters" },
@@ -12,30 +13,26 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="container-page py-16">
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div>
-          <p className="text-sm font-semibold text-accent">404</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight">This page could not be found</h1>
-          <p className="mt-3 max-w-xl text-muted">
-            The link may be broken or the page may have moved. Try the Character Finder, or pick a category below.
+    <div className="container-page py-14">
+      <div className="grid grid-cols-1 items-center gap-8 rounded-[2rem] bg-[#f4e8cc] p-5 text-[#2a2622] sm:p-10 md:grid-cols-2 dark:bg-[#2a2318] dark:text-ink">
+        <div className="min-w-0">
+          <p className="font-display text-6xl font-bold text-accent">404</p>
+          <h1 className="mt-2 text-3xl sm:text-4xl">This reel came off its spool</h1>
+          <p className="mt-3 max-w-md text-muted">
+            The page you were looking for could not be found. The link may be broken or the page may have moved.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <HeaderSearch size="lg" className="mt-6 max-w-md" />
+          <div className="mt-5 flex flex-wrap gap-2">
             <Link href="/" className="btn btn-primary">Go to the homepage</Link>
-            <Link href="/faq" className="btn btn-secondary">Read the FAQ</Link>
+            <Link href={FINDER_PATH} className="btn btn-secondary">Character Finder</Link>
+            <Link href="/faq" className="btn btn-secondary">Help center</Link>
           </div>
         </div>
-        <Image
-          src={lostImage}
-          alt="Original cartoon fox looking confused at a fork in the road, holding a map"
-          priority
-          sizes="(min-width: 768px) 540px, 100vw"
-          className="h-auto w-full max-w-md rounded-[var(--radius-card)] border border-stone"
-        />
+        <UnspooledReelArt className="mx-auto w-full max-w-sm" />
       </div>
-      <h2 className="mt-14 text-xl font-bold">Browse by category</h2>
+      <h2 className="mt-14 text-2xl">Browse by category</h2>
       <div className="mt-4">
-        <CategoryCards slugs={categoryOrder} />
+        <CategoryCards slugs={categoryOrder} compact />
       </div>
     </div>
   );

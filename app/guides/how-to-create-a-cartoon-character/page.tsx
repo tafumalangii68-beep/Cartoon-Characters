@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import FinderCta from "@/components/FinderCta";
 import JsonLd from "@/components/JsonLd";
-import PageHeader from "@/components/PageHeader";
 import { articleSchema, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import type { StaticImageData } from "next/image";
@@ -22,6 +23,19 @@ const published = "2026-12-30";
 
 export const metadata = buildMetadata({ title, description, path, type: "article", absoluteTitle: true });
 
+const topics = [
+  { id: "purpose", label: "Purpose & audience" },
+  { id: "personality", label: "Personality" },
+  { id: "shapes", label: "Shape language" },
+  { id: "silhouette", label: "Silhouette" },
+  { id: "proportions", label: "Proportions" },
+  { id: "simplify", label: "Simplify" },
+  { id: "color", label: "Color palette" },
+  { id: "expressions", label: "Expressions" },
+  { id: "model-sheet", label: "Model sheet" },
+  { id: "original", label: "Keep it original" },
+];
+
 /** Guide figures: one original example character worked through each step. */
 const figureSizes = "(min-width: 768px) 736px, 100vw";
 const Fig = (props: { src: StaticImageData; alt: string; caption: string }) => (
@@ -32,37 +46,66 @@ export default function GuidePage() {
   return (
     <>
       <JsonLd data={articleSchema({ title, description, path, published })} />
-      <PageHeader
-        crumbs={[{ name: "How to Create a Cartoon Character", path }]}
-        title="How to Create a Cartoon Character"
-        intro="A practical, step-by-step approach to designing an original character, from the first idea to a consistent model sheet."
-        meta={<>Published {published} · Updated {siteConfig.contentUpdated}</>}
-      />
+
+      {/* Sketchbook hero */}
+      <section className="relative overflow-hidden border-b border-stone bg-[#fffdf6] dark:bg-[#1b1f1c]">
+        <div aria-hidden="true" className="absolute inset-0 tex-paper" />
+        <div aria-hidden="true" className="absolute inset-y-0 left-10 hidden w-px bg-[#e8a0a0]/60 sm:block" />
+        <div className="container-page relative grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:py-16">
+          <div className="animate-fade-up sm:pl-8">
+            <Breadcrumbs crumbs={[{ name: "Design Guide", path }]} />
+            <p className="eyebrow mt-4 bg-[#fbf0c6] text-[#6e540a] dark:bg-[#36301a] dark:text-[#ecd07a]">Creative sketchbook</p>
+            <h1 className="mt-3 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">How to Create a Cartoon Character</h1>
+            <p className="mt-4 max-w-xl text-lg text-muted">
+              A practical, step-by-step approach to designing an original character, from the first idea to a
+              consistent model sheet.
+            </p>
+            <p className="mt-3 text-sm text-muted">Published {published} · Updated {siteConfig.contentUpdated} · 10 steps</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#purpose" className="btn btn-primary">Start learning</a>
+              <a href="#checklist" className="btn btn-secondary">Jump to the checklist</a>
+            </div>
+          </div>
+          <div className="relative animate-fade-up [animation-delay:120ms]">
+            <div className="relative rotate-2 rounded-[1.75rem] border-[3px] border-[#2a2622] bg-white p-3 shadow-[8px_8px_0_0_#2a2622]">
+              <div aria-hidden="true" className="absolute -left-3 top-6 flex flex-col gap-4">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <span key={i} className="h-4 w-6 rounded-full border-[3px] border-[#2a2622] bg-[#fffdf6]" />
+                ))}
+              </div>
+              <Image src={imgProportions} alt="" priority sizes="(min-width: 1024px) 480px, 100vw" className="h-auto w-full rounded-xl" />
+            </div>
+            <svg aria-hidden="true" className="absolute -bottom-8 -right-2 w-40 -rotate-[30deg]" viewBox="0 0 200 40">
+              <path d="M10 20l20-12h140l20 12-20 12H30z" fill="#17685d" stroke="#2a2622" strokeWidth="4" strokeLinejoin="round" />
+              <path d="M10 20l20-12v24z" fill="#f1dfb8" stroke="#2a2622" strokeWidth="4" strokeLinejoin="round" />
+              <path d="M10 20l7-4v8z" fill="#2a2622" />
+              <rect x="170" y="8" width="18" height="24" rx="3" fill="#f0a3b2" stroke="#2a2622" strokeWidth="4" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <nav aria-label="Steps in this guide" className="container-page relative z-10 -mt-6">
+        <ol className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {topics.map((t, i) => (
+            <li key={t.id}>
+              <a href={`#${t.id}`} className="group flex h-full flex-col items-center gap-2 rounded-2xl border border-stone bg-paper p-4 text-center shadow-[var(--shadow-soft)] transition-all hover:-translate-y-1 hover:border-accent">
+                <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full bg-mint font-display text-lg font-semibold text-accent">{i + 1}</span>
+                <span className="text-sm font-semibold leading-snug group-hover:text-accent">{t.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
       <article className="container-page py-12">
-        <div className="prose-content">
-          <p>
+        <div className="prose-content mx-auto">
+          <p className="text-lg">
             Memorable cartoon characters rarely start with a drawing. They start with an idea of who the character
             is, and the drawing follows from that. The steps below follow the order many designers work in, but you
             will probably loop back and revise earlier steps as the character develops. You only need paper and a
             pencil, or any drawing app.
           </p>
-
-          <nav aria-label="Steps in this guide" className="card p-5">
-            <p className="font-semibold">In this guide</p>
-            <ol className="mt-2">
-              <li><a href="#purpose">Decide the purpose and audience</a></li>
-              <li><a href="#personality">Define the personality</a></li>
-              <li><a href="#shapes">Choose a shape language</a></li>
-              <li><a href="#silhouette">Test the silhouette</a></li>
-              <li><a href="#proportions">Exaggerate the proportions</a></li>
-              <li><a href="#simplify">Simplify the details</a></li>
-              <li><a href="#color">Pick a limited color palette</a></li>
-              <li><a href="#expressions">Draw expressions and poses</a></li>
-              <li><a href="#model-sheet">Make a model sheet</a></li>
-              <li><a href="#original">Keep it original</a></li>
-            </ol>
-          </nav>
 
           <h2 id="purpose">1. Decide the purpose and audience</h2>
           <p>
@@ -222,16 +265,25 @@ export default function GuidePage() {
             of. If the answer is a specific existing character, keep iterating.
           </p>
 
-          <h2>Quick checklist</h2>
-          <ul>
-            <li>Can you describe the personality in three words?</li>
-            <li>Is the character recognizable as a solid silhouette?</li>
-            <li>Are one or two features clearly exaggerated?</li>
-            <li>Can you draw it from memory in under a minute?</li>
-            <li>Does it use a small, consistent color palette?</li>
-            <li>Do you have an expression sheet and a turnaround?</li>
-            <li>Is it clearly your own design?</li>
-          </ul>
+          <h2 id="checklist">Quick checklist</h2>
+          <div className="-rotate-1 rounded-2xl border-2 border-[#2a2622] bg-[#fbf0c6] p-6 text-[#2a2622] shadow-[6px_6px_0_0_#2a2622]">
+            <ul className="!list-none !pl-0">
+              {[
+                "Can you describe the personality in three words?",
+                "Is the character recognizable as a solid silhouette?",
+                "Are one or two features clearly exaggerated?",
+                "Can you draw it from memory in under a minute?",
+                "Does it use a small, consistent color palette?",
+                "Do you have an expression sheet and a turnaround?",
+                "Is it clearly your own design?",
+              ].map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded border-2 border-[#2a2622] bg-white text-xs font-bold">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="mt-12">

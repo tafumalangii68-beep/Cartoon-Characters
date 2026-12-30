@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 /** Only canonical, indexable pages. The 404 page is intentionally excluded. */
 const staticRoutes = [
   "/",
+  "/character-finder",
   "/categories",
   ...categoryOrder.map((slug) => `/categories/${slug}`),
   "/guides/how-to-create-a-cartoon-character",

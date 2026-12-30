@@ -52,6 +52,15 @@ tests/               node:test unit tests
 
 **Add analytics later**: add the service name to `optionalServices` in `lib/site-config.ts`, wrap its `<Script>` in `<ConsentGate category="analytics">` so it only loads after consent, bump `CONSENT_VERSION` in `lib/consent.ts` so visitors are asked again, and update the Privacy and Cookie policies.
 
+## Pages and design system
+
+- **Palette** (`app/globals.css`): dark teal `#17685D`, mint `#DDEDE0`, cream `#FBF8ED`, sage `#9ABBA6`, charcoal `#202522`, plus dark-mode values. Headings use Fredoka (via `next/font`).
+- **Character Finder** (`/character-finder`, `components/CharacterFinder.tsx`): search, seven filters, A–Z browsing, pagination, a detail panel, Surprise me, and copyable links. It reads `?q=` (search), `?category=` (filter) and `?c=` (open a character) from the URL.
+- **Category pages** (`app/categories/[slug]/page.tsx`): each category has its own themed hero and signature section in `components/CategoryThemes.tsx`, plus a filterable collection (`components/CharacterCollection.tsx`). The editorial groupings (villain types, sidekick partners, species families, featured characters) are in `lib/showcase.ts`, and unit tests check them against the dataset.
+- **Illustrations:** original SVG artwork is in `components/Art.tsx` (vintage camera, retro TV, starburst, film reel, legal icons) and `components/FooterArt.tsx`. Raster illustrations are in `public/images/`.
+- **Character badges** (`components/CharacterAvatar.tsx`) show initials and a type icon instead of official artwork, which we don't have the rights to use.
+- **Not included yet:** a newsletter (needs an email service and a privacy update) and a blog (needs real posts). Add either one only when it can actually work.
+
 ## Header, search, and theme
 
 - **Header** (`components/Header.tsx`): sticky. On 1024px and wider it shows the logo, nav, search and theme toggle. Between 768 and 1023px, the nav moves into the menu. Below 768px, the nav, search and toggle are all in the menu (`components/MobileNav.tsx`). Navigation items are set in `mainNav` in `lib/site-config.ts`, and the active page gets a teal pill (`components/NavLinks.tsx`).
