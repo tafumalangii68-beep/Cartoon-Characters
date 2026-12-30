@@ -7,6 +7,7 @@ import { characters } from "@/data/characters";
 import { buildMetadata, webPageSchema } from "@/lib/seo";
 import { FINDER_PATH, siteConfig } from "@/lib/site-config";
 import aboutImage from "@/public/images/about-notebook.webp";
+import aboutTeam from "@/public/images/about-team.webp";
 
 const title = "About Us";
 const description =
@@ -72,6 +73,23 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+
+        <section aria-labelledby="mascots" className="mt-14 grid items-center gap-8 rounded-[2rem] bg-mint/60 p-6 sm:p-8 md:grid-cols-2">
+          <div>
+            <h2 id="mascots" className="text-3xl">Meet our mascots</h2>
+            <p className="mt-2 text-muted">
+              Because we don&apos;t publish studio artwork, the site has its own original cast: a goggle-wearing fox
+              (our lead), a friendly bear, a tall bird, a small robot, and a cheerful blob. They appear across the
+              site and in our design guide.
+            </p>
+          </div>
+          <Image
+            src={aboutTeam}
+            alt="Our five original mascots, a fox, a bear, a bird, a robot, and a blue blob, working together around a desk with books and a laptop"
+            sizes="(min-width: 768px) 496px, 100vw"
+            className="h-auto w-full rounded-2xl border-2 border-accent-solid"
+          />
+        </section>
 
         <div className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="prose-content">

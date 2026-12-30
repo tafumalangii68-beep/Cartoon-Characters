@@ -7,7 +7,7 @@ import { Sparkle } from "@/components/Art";
 import { generalFaqs } from "@/data/faqs";
 import { buildMetadata, faqSchema, webPageSchema } from "@/lib/seo";
 import { FINDER_PATH } from "@/lib/site-config";
-import lostFox from "@/public/images/not-found-lost.webp";
+import faqBird from "@/public/images/faq-bird.webp";
 
 const title = "Cartoon Character FAQ";
 const description =
@@ -35,7 +35,7 @@ export default function FaqPage() {
 
       <section className="relative overflow-hidden border-b border-stone bg-gradient-to-b from-[#dcebf8] to-cream dark:from-[#1a2632] dark:to-cream">
         <Sparkle className="absolute right-[12%] top-10 h-6 w-6 text-[#e2c25c]" />
-        <div className="container-page relative grid items-center gap-8 py-12 md:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="container-page relative grid items-center gap-8 py-12 md:grid-cols-[minmax(0,1fr)_26rem]">
           <div>
             <Breadcrumbs crumbs={[{ name: "FAQ", path: "/faq" }]} />
             <p className="eyebrow mt-4 bg-paper text-accent">Help center</p>
@@ -47,7 +47,7 @@ export default function FaqPage() {
           </div>
           <div className="relative mx-auto w-64 md:w-full">
             <div aria-hidden="true" className="absolute -left-4 -top-4 grid h-16 w-16 rotate-[-8deg] place-items-center rounded-2xl border-2 border-[#2a2622] bg-paper font-display text-3xl font-bold text-accent shadow-[0_4px_0_0_#2a2622]">?</div>
-            <Image src={lostFox} alt="" priority sizes="320px" className="h-auto w-full rounded-[2rem] border-[3px] border-[#2a2622] shadow-[0_6px_0_0_#2a2622]" />
+            <Image src={faqBird} alt="" priority sizes="(min-width: 768px) 400px, 100vw" className="h-auto w-full rounded-[2rem] border-[3px] border-[#2a2622] shadow-[0_6px_0_0_#2a2622]" />
           </div>
         </div>
       </section>

@@ -8,7 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import { HillsBand, Sparkle } from "@/components/Art";
 import { characters } from "@/data/characters";
 import { buildMetadata, webPageSchema } from "@/lib/seo";
-import heroFox from "@/public/images/hero-finder.webp";
+import finderDetective from "@/public/images/finder-detective.webp";
 
 const path = "/character-finder";
 const title = "Character Finder: Search Famous Cartoon Characters";
@@ -25,10 +25,15 @@ export default function CharacterFinderPage() {
         <HillsBand className="absolute inset-x-0 bottom-0 h-20 w-full" />
         <Sparkle className="absolute left-[46%] top-10 h-5 w-5 text-accent/40" />
         <Sparkle className="absolute right-[8%] top-16 h-4 w-4 text-[#e2c25c]" />
-        <div className="container-page relative grid items-center gap-6 py-8 sm:py-10 md:grid-cols-[auto_minmax(0,1fr)]">
-          <div className="relative mx-auto w-40 sm:w-48 md:w-56">
-            <div aria-hidden="true" className="absolute inset-3 rounded-full bg-paper shadow-[var(--shadow-soft)]" />
-            <Image src={heroFox} alt="" priority sizes="224px" className="relative h-auto w-full animate-float mix-blend-multiply dark:mix-blend-normal" />
+        <div className="container-page relative grid items-center gap-6 py-8 sm:py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+          <div className="relative order-last mx-auto w-full max-w-md">
+            <Image
+              src={finderDetective}
+              alt=""
+              priority
+              sizes="(min-width: 768px) 448px, 100vw"
+              className="h-auto w-full rotate-1 rounded-[1.75rem] border-[3px] border-accent-solid shadow-[0_5px_0_0_var(--accent-solid)]"
+            />
           </div>
           <div className="text-center md:text-left">
             <Breadcrumbs crumbs={[{ name: "Character Finder", path }]} />

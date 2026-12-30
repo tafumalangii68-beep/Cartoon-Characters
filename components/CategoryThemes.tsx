@@ -9,7 +9,16 @@ import type { Category, Character } from "@/types";
 import bannerAnimal from "@/public/images/banner-animal.webp";
 import bannerVillains from "@/public/images/banner-villains.webp";
 import bannerSidekicks from "@/public/images/banner-sidekicks.webp";
-import logo from "@/public/images/logo.png";
+import classicFox from "@/public/images/classic-fox-vintage.webp";
+import tvCouch from "@/public/images/tv-couch.webp";
+import animalPicnic from "@/public/images/animal-picnic.webp";
+import villainLair from "@/public/images/villain-lair.webp";
+import sidekickDuo from "@/public/images/sidekick-duo.webp";
+import guideModelSheet from "@/public/images/guide-model-sheet.webp";
+import guideProportions from "@/public/images/guide-proportions.webp";
+import guideShapes from "@/public/images/guide-shapes.webp";
+import guideSilhouette from "@/public/images/guide-silhouette.webp";
+import guideColor from "@/public/images/guide-color.webp";
 
 /* Shared hero text block, styled by each theme. */
 function HeroText({
@@ -55,6 +64,18 @@ function FramedImage({ src, alt, className = "" }: { src: StaticImageData; alt: 
   );
 }
 
+/** Medium-size rounded illustration used inside page sections. */
+export function SceneImage({ src, alt, className = "" }: { src: StaticImageData; alt: string; className?: string }) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      sizes="(min-width: 768px) 448px, 100vw"
+      className={`h-auto w-full rounded-2xl border-2 border-stone ${className}`}
+    />
+  );
+}
+
 /* ——— Heroes ——— */
 
 export function CategoryHero({ cat, members }: { cat: Category; members: Character[] }) {
@@ -67,7 +88,10 @@ export function CategoryHero({ cat, members }: { cat: Category; members: Charact
           <div aria-hidden="true" className="absolute inset-y-0 right-0 w-6 bg-[repeating-linear-gradient(to_bottom,#2a2622_0_14px,transparent_14px_26px)] opacity-80" />
           <div className="container-page relative grid items-center gap-8 py-12 lg:grid-cols-2 lg:py-16">
             <HeroText cat={cat} members={members} tone="light" eyebrow={`Before ${1960} · Golden age`} />
-            <ClassicCameraArt className="mx-auto w-full max-w-md animate-fade-up [animation-delay:120ms]" />
+            <div className="relative animate-fade-up [animation-delay:120ms]">
+              <ClassicCameraArt className="absolute -left-10 -top-14 hidden w-32 -rotate-12 lg:block" />
+              <FramedImage src={classicFox} alt="Our original fox mascot drawn in a vintage 1930s cartoon style, dancing on a film strip beside an old movie camera" className="rotate-1 bg-[#f4e8cc]" />
+            </div>
           </div>
         </section>
       );
@@ -118,12 +142,9 @@ export function CategoryHero({ cat, members }: { cat: Category; members: Charact
           <Sparkle className="absolute left-[40%] top-12 h-6 w-6 text-[#e86f4a]" />
           <div className="container-page relative grid items-center gap-8 py-12 lg:grid-cols-2 lg:py-16">
             <HeroText cat={cat} members={members} tone="light" eyebrow="Now showing on TV" />
-            <div className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:120ms]">
-              <RetroTvArt className="w-full" />
-              {/* Our mascot on the screen (screen area is 50–69.5% x, 27.9–70.3% y of the drawing) */}
-              <div className="absolute left-[19.4%] top-[27.9%] grid h-[42.4%] w-[50%] place-items-center">
-                <Image src={logo} alt="" width={96} height={96} className="h-[70%] w-auto animate-float rounded-2xl" />
-              </div>
+            <div className="relative animate-fade-up [animation-delay:120ms]">
+              <RetroTvArt className="absolute -right-6 -top-16 z-10 hidden w-28 rotate-6 lg:block" />
+              <FramedImage src={tvCouch} alt="Our five original mascots on a cozy couch, seen from behind, watching a retro TV with a bowl of popcorn" className="-rotate-1" />
             </div>
           </div>
         </section>
@@ -167,8 +188,13 @@ export function CategorySignature({ cat, members }: { cat: Category; members: Ch
       ];
       return (
         <section aria-labelledby="spectrum" className="py-12">
-          <h2 id="spectrum" className="text-3xl">From animal-like to fully human</h2>
-          <p className="mt-1 text-muted">Animators call humanlike animals &ldquo;anthropomorphic&rdquo;. Most animal characters sit somewhere on this scale.</p>
+          <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+            <div>
+              <h2 id="spectrum" className="text-3xl">From animal-like to fully human</h2>
+              <p className="mt-1 text-muted">Animators call humanlike animals &ldquo;anthropomorphic&rdquo;. Most animal characters sit somewhere on this scale, like our own mascots enjoying a very human picnic.</p>
+            </div>
+            <SceneImage src={animalPicnic} alt="Our original bear, bird, and fox mascots sharing sandwiches at a picnic in a sunny forest" />
+          </div>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
             {anthropomorphism.map((a, i) => (
               <li key={a.label} className="rounded-[var(--radius-card)] border border-[#b9d6aa] bg-[#eef6e7] p-5 dark:border-[#2f4a33] dark:bg-[#1b2a1e]">
@@ -189,8 +215,13 @@ export function CategorySignature({ cat, members }: { cat: Category; members: Ch
     case "cartoon-villains":
       return (
         <section aria-labelledby="types" className="my-12 rounded-[2rem] bg-[#2b1f42] p-6 text-white sm:p-8">
-          <h2 id="types" className="text-3xl">Types of cartoon villain</h2>
-          <p className="mt-1 text-white/75">An editorial grouping of the villains in our directory by how they work.</p>
+          <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+            <div>
+              <h2 id="types" className="text-3xl">Types of cartoon villain</h2>
+              <p className="mt-1 text-white/75">An editorial grouping of the villains in our directory by how they work. Even our friendly robot mascot can play the schemer.</p>
+            </div>
+            <SceneImage src={villainLair} alt="Our original robot mascot dressed as a cartoon villain in a top hat and cape, scheming over a map in a candlelit castle room" className="border-[#c9b8f5]" />
+          </div>
           <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {VILLAIN_TYPES.map((t) => (
               <li key={t.key} className="rounded-2xl border border-white/10 bg-white/5 p-5">
@@ -215,8 +246,13 @@ export function CategorySignature({ cat, members }: { cat: Category; members: Ch
       const pairs = members.filter((c) => SIDEKICK_PARTNERS[c.id]);
       return (
         <section aria-labelledby="pairs" className="py-12">
-          <h2 id="pairs" className="text-3xl">Famous partnerships</h2>
-          <p className="mt-1 text-muted">Who each sidekick in our directory supports, and the job they do in the story.</p>
+          <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+            <div>
+              <h2 id="pairs" className="text-3xl">Famous partnerships</h2>
+              <p className="mt-1 text-muted">Who each sidekick in our directory supports, and the job they do in the story.</p>
+            </div>
+            <SceneImage src={sidekickDuo} alt="Our original fox and bear mascots high-fiving in a comic-book panel" className="border-[#2a2622] shadow-[4px_4px_0_0_#2a2622]" />
+          </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {pairs.map((c) => {
               const p = SIDEKICK_PARTNERS[c.id];
@@ -256,6 +292,63 @@ export function CategorySignature({ cat, members }: { cat: Category; members: Ch
       );
     }
   }
+}
+
+/* ——— Design note: a guide illustration tied to each category ——— */
+
+const designNotes: Record<Category["slug"], { src: StaticImageData; alt: string; title: string; text: string; anchor: string }> = {
+  "classic-cartoon-characters": {
+    src: guideModelSheet,
+    alt: "Model sheet turnaround of our original fox mascot from the front, three-quarter, side, and back",
+    title: "Model sheets kept classic characters consistent",
+    text: "Studios have used model sheets since the early days of animation so that many artists could draw the same character the same way, frame after frame.",
+    anchor: "model-sheet",
+  },
+  "animal-cartoon-characters": {
+    src: guideProportions,
+    alt: "Our original fox mascot drawn three ways: chibi, standard, and tall and stylized",
+    title: "Proportions decide how an animal character feels",
+    text: "A big head and short limbs read as young and cute; a taller, slimmer build feels more grown-up or heroic. Animal designers push these choices hard.",
+    anchor: "proportions",
+  },
+  "cartoon-villains": {
+    src: guideShapes,
+    alt: "Three original characters built from circles, squares, and triangles",
+    title: "Why villains often look sharp",
+    text: "Designers frequently build antagonists from angular, triangular shapes and heroes from rounder ones. It's a convention, not a rule, and great villains break it.",
+    anchor: "shapes",
+  },
+  "cartoon-sidekicks": {
+    src: guideSilhouette,
+    alt: "Four distinct solid silhouettes of original cartoon characters",
+    title: "Partners need contrasting silhouettes",
+    text: "A hero and sidekick should be told apart at a glance. Different heights, outlines, and shapes make a duo instantly readable, even as solid shadows.",
+    anchor: "silhouette",
+  },
+  "tv-cartoon-characters": {
+    src: guideColor,
+    alt: "Our original fox mascot in a three-color palette next to the same drawing in grayscale",
+    title: "Simple palettes read well on any screen",
+    text: "A few strong colors with clear contrast keep a character recognizable on small screens, in thumbnails, and even in grayscale.",
+    anchor: "color",
+  },
+};
+
+export function CategoryDesignNote({ cat }: { cat: Category }) {
+  const n = designNotes[cat.slug];
+  return (
+    <section aria-labelledby="design-note" className="my-12 grid items-center gap-6 rounded-[2rem] border border-stone bg-paper p-6 sm:p-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <Image src={n.src} alt={n.alt} sizes="(min-width: 768px) 560px, 100vw" className="h-auto w-full rounded-2xl border border-stone" />
+      <div>
+        <p className="eyebrow bg-mint text-accent">Design note</p>
+        <h2 id="design-note" className="mt-3 text-2xl">{n.title}</h2>
+        <p className="mt-2 text-muted">{n.text}</p>
+        <Link href={`/guides/how-to-create-a-cartoon-character#${n.anchor}`} className="btn btn-secondary mt-4 text-sm">
+          Learn more in the design guide →
+        </Link>
+      </div>
+    </section>
+  );
 }
 
 function Leaf({ className = "" }: { className?: string }) {

@@ -14,6 +14,7 @@ import imgProportions from "@/public/images/guide-proportions.webp";
 import imgColor from "@/public/images/guide-color.webp";
 import imgExpressions from "@/public/images/guide-expressions.webp";
 import imgModelSheet from "@/public/images/guide-model-sheet.webp";
+import guideDesk from "@/public/images/guide-desk.webp";
 
 const path = "/guides/how-to-create-a-cartoon-character";
 const title = "How to Create a Cartoon Character: Step-by-Step Guide";
@@ -73,7 +74,7 @@ export default function GuidePage() {
                   <span key={i} className="h-4 w-6 rounded-full border-[3px] border-[#2a2622] bg-[#fffdf6]" />
                 ))}
               </div>
-              <Image src={imgProportions} alt="" priority sizes="(min-width: 1024px) 480px, 100vw" className="h-auto w-full rounded-xl" />
+              <Image src={guideDesk} alt="" priority sizes="(min-width: 1024px) 480px, 100vw" className="h-auto w-full rounded-xl" />
             </div>
             <svg aria-hidden="true" className="absolute -bottom-8 -right-2 w-40 -rotate-[30deg]" viewBox="0 0 200 40">
               <path d="M10 20l20-12h140l20 12-20 12H30z" fill="#17685d" stroke="#2a2622" strokeWidth="4" strokeLinejoin="round" />

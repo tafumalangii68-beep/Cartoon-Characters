@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { UnspooledReelArt } from "@/components/Art";
+import Image from "next/image";
+import lostBlob from "@/public/images/404-blob.webp";
 import CategoryCards from "@/components/CategoryCards";
 import HeaderSearch from "@/components/HeaderSearch";
 import { categoryOrder } from "@/lib/finder";
@@ -28,7 +29,13 @@ export default function NotFound() {
             <Link href="/faq" className="btn btn-secondary">Help center</Link>
           </div>
         </div>
-        <UnspooledReelArt className="mx-auto w-full max-w-sm" />
+        <Image
+          src={lostBlob}
+          alt="Our blue blob mascot looking puzzled at a tangled, unspooled film reel"
+          priority
+          sizes="(min-width: 768px) 496px, 100vw"
+          className="h-auto w-full rounded-[1.75rem] border-[3px] border-[#2a2622] shadow-[0_5px_0_0_#2a2622]"
+        />
       </div>
       <h2 className="mt-14 text-2xl">Browse by category</h2>
       <div className="mt-4">

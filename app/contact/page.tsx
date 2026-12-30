@@ -6,7 +6,7 @@ import MailtoForm from "@/components/MailtoForm";
 import { HillsBand } from "@/components/Art";
 import { buildMetadata, webPageSchema } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
-import contactImage from "@/public/images/contact-envelope.webp";
+import contactImage from "@/public/images/contact-robot.webp";
 
 const title = "Contact Us";
 const description =
@@ -41,7 +41,7 @@ export default function ContactPage() {
       <div className="container-page relative z-10 -mt-16 grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
         <aside className="space-y-4">
           <div className="rounded-[var(--radius-card)] border border-stone bg-paper p-6 shadow-[var(--shadow-soft)]">
-            <Image src={contactImage} alt="" priority sizes="320px" className="mx-auto h-auto w-56 animate-float rounded-2xl" />
+            <Image src={contactImage} alt="" priority sizes="320px" className="h-auto w-full rounded-2xl border border-stone" />
             <p className="mt-4 font-display text-xl font-semibold">Email us</p>
             {email ? (
               <a href={`mailto:${email}`} className="text-link mt-1 inline-block break-all">{email}</a>

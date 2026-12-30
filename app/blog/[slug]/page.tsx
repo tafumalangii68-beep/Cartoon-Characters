@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             Published {post.published} · {post.readMinutes} min read
           </p>
         </div>
-        <BlogCover cover={post.cover} className="mx-auto mt-8 aspect-[21/9] max-w-4xl rounded-[2rem] border-[3px] border-[#2a2622] shadow-[0_6px_0_0_#2a2622]" />
+        <BlogCover cover={post.cover} priority decorative={false} sizes="(min-width: 768px) 640px, 100vw" className="mx-auto mt-8 aspect-[5/2] max-w-2xl rounded-[2rem] border-[3px] border-[#2a2622] shadow-[0_6px_0_0_#2a2622]" />
       </header>
 
       <article className="container-page py-12">

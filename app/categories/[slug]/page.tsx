@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import CategoryCards from "@/components/CategoryCards";
 import CharacterCollection from "@/components/CharacterCollection";
 import CharacterTable from "@/components/CharacterTable";
-import { CategoryHero, CategorySignature } from "@/components/CategoryThemes";
+import { CategoryDesignNote, CategoryHero, CategorySignature } from "@/components/CategoryThemes";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { categories } from "@/data/categories";
@@ -121,6 +121,8 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
         </section>
 
         <CategorySignature cat={cat} members={members} />
+
+        <CategoryDesignNote cat={cat} />
 
         {/* Editorial write-up */}
         <div className="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_18rem]">

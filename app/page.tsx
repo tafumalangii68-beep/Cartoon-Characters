@@ -14,6 +14,10 @@ import { buildMetadata, webPageSchema, webSiteSchema } from "@/lib/seo";
 import { datasetFacts, FEATURED_IDS } from "@/lib/showcase";
 import { finderUrl, FINDER_PATH } from "@/lib/site-config";
 import homeCast from "@/public/images/home-cast.webp";
+import guideExpressions from "@/public/images/guide-expressions.webp";
+import homeTown from "@/public/images/home-town.webp";
+import BlogCover from "@/components/BlogCover";
+import { posts } from "@/data/posts";
 
 const title = "Cartoon Characters: Find Famous Characters by Era & Role";
 const description = `Search ${characters.length} famous cartoon characters by name, decade, role, species, and studio. See first appearances and creators, then explore villains and sidekicks.`;
@@ -135,13 +139,63 @@ export default function HomePage() {
 
         {/* ——— Facts ——— */}
         <section className="py-12" aria-labelledby="facts">
-          <h2 id="facts" className="text-3xl">Cartoon facts from the directory</h2>
-          <p className="mt-1 text-sm text-muted">Calculated from the {characters.length} entries in our dataset.</p>
+          <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
+            <div>
+              <h2 id="facts" className="text-3xl">Cartoon facts from the directory</h2>
+              <p className="mt-1 text-sm text-muted">Calculated from the {characters.length} entries in our dataset.</p>
+            </div>
+            <Image
+              src={homeTown}
+              alt="Our five original mascots walking down a colorful cartoon town street past shops and a cinema"
+              sizes="(min-width: 768px) 480px, 100vw"
+              className="h-auto w-full rounded-2xl border-2 border-accent-solid shadow-[0_4px_0_0_var(--accent-solid)]"
+            />
+          </div>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {facts.map((f, i) => (
               <li key={f.label} className={`rounded-[var(--radius-card)] border border-stone bg-paper p-5 shadow-[var(--shadow-soft)] ${i % 3 === 1 ? "lg:translate-y-4" : ""}`}>
                 <p className="font-display text-4xl font-semibold text-accent">{f.value}</p>
                 <p className="mt-1 text-muted">{f.label}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ——— Design your own ——— */}
+        <section aria-labelledby="design" className="grid items-center gap-8 rounded-[2rem] border border-stone bg-paper p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div>
+            <p className="eyebrow bg-[#fbf0c6] text-[#6e540a] dark:bg-[#36301a] dark:text-[#ecd07a]">Creative sketchbook</p>
+            <h2 id="design" className="mt-3 text-3xl">Design a cartoon character of your own</h2>
+            <p className="mt-2 text-muted">
+              Our 10-step guide follows one original fox from first sketch to model sheet: personality, shape
+              language, silhouettes, proportions, color, and expressions.
+            </p>
+            <Link href="/guides/how-to-create-a-cartoon-character" className="btn btn-primary mt-5">Read the design guide →</Link>
+          </div>
+          <Image
+            src={guideExpressions}
+            alt="Expression sheet of our original fox mascot showing happy, sad, angry, surprised, scared, and smug"
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="h-auto w-full -rotate-1 rounded-2xl border-2 border-[#2a2622] shadow-[6px_6px_0_0_#2a2622]"
+          />
+        </section>
+
+        {/* ——— From the blog ——— */}
+        <section className="py-12" aria-labelledby="blog">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="blog" className="text-3xl">From the blog</h2>
+            <Link href="/blog" className="btn btn-secondary text-sm">All articles →</Link>
+          </div>
+          <ul className="mt-6 grid gap-5 md:grid-cols-3">
+            {posts.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-stone bg-paper transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+                  <BlogCover cover={p.cover} className="aspect-[16/9]" />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-accent">{p.tag} · {p.readMinutes} min</p>
+                    <h3 className="mt-2 font-display text-lg font-semibold leading-snug group-hover:text-accent">{p.title}</h3>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>
