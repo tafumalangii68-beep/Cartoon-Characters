@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import heroImage from "@/public/images/hero-finder.webp";
 import CharacterFinder from "@/components/CharacterFinder";
 import CategoryCards from "@/components/CategoryCards";
 import FaqList from "@/components/FaqList";
@@ -39,20 +41,32 @@ export default function HomePage() {
       {/* Above the fold: headline, short intro, and the working tool. */}
       <section id="finder" className="scroll-mt-4 border-b border-stone bg-sand">
         <div className="container-page py-8 sm:py-12">
-          <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
-            Cartoon Characters: Search and Explore Famous Characters
-          </h1>
-          <p className="mt-3 max-w-2xl text-lg text-muted">
-            Look up {characters.length} well-known characters from cartoons, animated films, TV series, and comic
-            strips. Filter by era, role, or species and see where each one first appeared.
-          </p>
-          <p className="mt-2 flex items-center gap-2 text-sm text-muted">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="4" y="11" width="16" height="10" rx="2" />
-              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-            </svg>
-            Searches run in your browser. Nothing you type is sent or saved, and no account is needed.
-          </p>
+          <div className="flex items-center justify-between gap-8">
+            <div>
+              <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
+                Cartoon Characters: Search and Explore Famous Characters
+              </h1>
+              <p className="mt-3 max-w-2xl text-lg text-muted">
+                Look up {characters.length} well-known characters from cartoons, animated films, TV series, and comic
+                strips. Filter by era, role, or species and see where each one first appeared.
+              </p>
+              <p className="mt-2 flex items-center gap-2 text-sm text-muted">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                Searches run in your browser. Nothing you type is sent or saved, and no account is needed.
+              </p>
+            </div>
+            {/* Decorative; hidden on small screens so the finder stays above the fold. */}
+            <Image
+              src={heroImage}
+              alt=""
+              priority
+              sizes="260px"
+              className="hidden h-auto w-[260px] shrink-0 mix-blend-multiply lg:block"
+            />
+          </div>
           <div className="mt-6">
             <CharacterFinder />
           </div>

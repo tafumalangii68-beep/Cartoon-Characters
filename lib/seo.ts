@@ -29,8 +29,8 @@ export function buildMetadata({
 }: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
   const url = absoluteUrl(path);
-  // Page-level openGraph replaces the file-based image, so reference it explicitly.
-  const image = { url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: `${siteConfig.name}: ${siteConfig.tagline}` };
+  // Shared social image (public/images/og-cover.jpg).
+  const image = { url: absoluteUrl("/images/og-cover.jpg"), width: 1200, height: 630, alt: `${siteConfig.name}: ${siteConfig.tagline}` };
   return {
     title: { absolute: fullTitle },
     description,

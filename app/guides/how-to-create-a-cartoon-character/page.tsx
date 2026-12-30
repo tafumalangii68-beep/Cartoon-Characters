@@ -4,6 +4,15 @@ import JsonLd from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
 import { articleSchema, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import type { StaticImageData } from "next/image";
+import Illustration from "@/components/Illustration";
+import imgPersonality from "@/public/images/guide-personality.webp";
+import imgShapes from "@/public/images/guide-shapes.webp";
+import imgSilhouette from "@/public/images/guide-silhouette.webp";
+import imgProportions from "@/public/images/guide-proportions.webp";
+import imgColor from "@/public/images/guide-color.webp";
+import imgExpressions from "@/public/images/guide-expressions.webp";
+import imgModelSheet from "@/public/images/guide-model-sheet.webp";
 
 const path = "/guides/how-to-create-a-cartoon-character";
 const title = "How to Create a Cartoon Character: Step-by-Step Guide";
@@ -13,32 +22,11 @@ const published = "2026-12-30";
 
 export const metadata = buildMetadata({ title, description, path, type: "article", absoluteTitle: true });
 
-/** Simple original diagram illustrating shape language. Decorative shapes only — no existing characters. */
-function ShapeLanguageDiagram() {
-  const items = [
-    { label: "Circle", hint: "friendly, soft, approachable", shape: <circle cx="50" cy="50" r="36" /> },
-    { label: "Square", hint: "stable, strong, dependable", shape: <rect x="16" y="16" width="68" height="68" rx="4" /> },
-    { label: "Triangle", hint: "dynamic, sharp, often menacing", shape: <path d="M50 12 L88 86 L12 86 Z" /> },
-  ];
-  return (
-    <figure className="my-8">
-      <div className="grid grid-cols-3 gap-3">
-        {items.map((it) => (
-          <div key={it.label} className="card flex flex-col items-center p-4 text-center">
-            <svg viewBox="0 0 100 100" className="h-16 w-16 fill-accent-soft stroke-accent" strokeWidth="3" aria-hidden="true">
-              {it.shape}
-            </svg>
-            <p className="mt-2 font-semibold">{it.label}</p>
-            <p className="text-xs text-muted">{it.hint}</p>
-          </div>
-        ))}
-      </div>
-      <figcaption className="mt-2 text-sm text-muted">
-        Common associations in shape language. These are conventions designers often use, not fixed rules.
-      </figcaption>
-    </figure>
-  );
-}
+/** Guide figures: one original example character worked through each step. */
+const figureSizes = "(min-width: 768px) 736px, 100vw";
+const Fig = (props: { src: StaticImageData; alt: string; caption: string }) => (
+  <Illustration {...props} sizes={figureSizes} className="my-6" />
+);
 
 export default function GuidePage() {
   return (
@@ -100,6 +88,11 @@ export default function GuidePage() {
             Try summarizing the character in three adjectives, such as &ldquo;curious, clumsy, loyal&rdquo;. Every
             design decision that follows should support those three words.
           </p>
+          <Fig
+            src={imgPersonality}
+            alt="Pencil sketches of an original fox character wearing goggles, shown happy, grumpy, and surprised"
+            caption="Sketching a few emotions early helps you find the personality before you settle on details."
+          />
 
           <h2 id="shapes">3. Choose a shape language</h2>
           <p>
@@ -107,7 +100,11 @@ export default function GuidePage() {
             one dominant shape, with smaller supporting shapes, to suggest personality before the character moves or
             speaks.
           </p>
-          <ShapeLanguageDiagram />
+          <Fig
+            src={imgShapes}
+            alt="Three original characters built from basic shapes: a round bear made of circles, a boxy robot made of squares, and a sly fox made of triangles"
+            caption="Circles tend to read as friendly, squares as sturdy, and triangles as sharp or sneaky. These are conventions, not fixed rules."
+          />
           <p>
             Mixing shapes creates contrast: a big, square body with a small round head can read as a gentle giant.
             Deliberately going against the convention, such as a round, cute-looking villain, can be a strong choice
@@ -121,6 +118,11 @@ export default function GuidePage() {
             design has a strong silhouette. Distinctive outlines such as unusual ears, a particular hat, a tail, or a
             strong posture are what make characters recognizable at a glance and at small sizes.
           </p>
+          <Fig
+            src={imgSilhouette}
+            alt="Four solid black silhouettes of different characters: a long-eared rabbit, a villain in a top hat with a cane, a fox, and a round bear"
+            caption="Each silhouette is recognizable from its outline alone."
+          />
           <p>
             If several of your sketches look the same in silhouette, push the differences: change the overall shape,
             vary the head-to-body ratio, or add one bold, defining feature.
@@ -140,6 +142,11 @@ export default function GuidePage() {
             Pick the one or two features that best express the personality and exaggerate those. Exaggerating
             everything equally tends to cancel the effect out.
           </p>
+          <Fig
+            src={imgProportions}
+            alt="The same fox character drawn three ways: chibi with a big head, standard cartoon proportions, and tall and stylized"
+            caption="Changing proportions changes how old, cute, or heroic a character feels."
+          />
 
           <h2 id="simplify">6. Simplify the details</h2>
           <p>
@@ -159,6 +166,11 @@ export default function GuidePage() {
             Color associations vary by culture and context, so treat them as starting points. Warm colors often feel
             energetic or friendly, cool colors calmer, and dark or desaturated palettes more serious.
           </p>
+          <Fig
+            src={imgColor}
+            alt="The fox character in a three-color palette of teal, cream, and orange, next to the same drawing in grayscale with value swatches"
+            caption="A small palette that still reads clearly in grayscale."
+          />
 
           <h2 id="expressions">8. Draw expressions and poses</h2>
           <p>
@@ -170,6 +182,11 @@ export default function GuidePage() {
             Pay attention to the line of action, an imaginary curve running through the pose. A strong, clear curve
             makes a pose feel energetic; a stiff, straight line makes it feel static.
           </p>
+          <Fig
+            src={imgExpressions}
+            alt="Expression sheet of the fox character showing happy, sad, angry, surprised, scared, and smug"
+            caption="An expression sheet with six core emotions."
+          />
 
           <h2 id="model-sheet">9. Make a model sheet</h2>
           <p>
@@ -187,6 +204,11 @@ export default function GuidePage() {
             Studios have used model sheets since the early days of animation so that many artists can draw the same
             character the same way. They are just as useful if you are the only artist.
           </p>
+          <Fig
+            src={imgModelSheet}
+            alt="Model sheet turnaround of the fox character from the front, three-quarter, side, and back, with head, chest, hip, and feet guide lines"
+            caption="A turnaround keeps proportions consistent from every angle."
+          />
 
           <h2 id="original">10. Keep it original</h2>
           <p>

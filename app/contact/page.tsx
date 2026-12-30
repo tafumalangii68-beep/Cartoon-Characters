@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import contactImage from "@/public/images/contact-envelope.webp";
 import LegalPage from "@/components/LegalPage";
 import MailtoForm from "@/components/MailtoForm";
 import { buildMetadata } from "@/lib/seo";
@@ -15,6 +17,13 @@ export default function ContactPage() {
   return (
     <LegalPage title={title} description={description} path="/contact" showUpdated={false}
       intro="Found a mistake, want to suggest a character, or have a question about privacy? Email us.">
+      <Image
+        src={contactImage}
+        alt=""
+        priority
+        sizes="280px"
+        className="h-auto w-[220px] rounded-[var(--radius-card)] border border-stone sm:float-right sm:ml-6 sm:w-[280px]"
+      />
       {email ? (
         <>
           <p>

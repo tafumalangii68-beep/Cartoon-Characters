@@ -1,5 +1,7 @@
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import Illustration from "@/components/Illustration";
+import aboutImage from "@/public/images/about-notebook.webp";
 import { characters } from "@/data/characters";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -14,6 +16,12 @@ export default function AboutPage() {
   return (
     <LegalPage title={title} description={description} path="/about" showUpdated={false}
       intro="An independent, ad-free reference for people who want quick, reliable facts about famous cartoon characters.">
+      <Illustration
+        src={aboutImage}
+        alt="Original cartoon characters, a fox, a bear, a robot, a bird, and a ghost, climbing out of an open sketchbook on a desk"
+        priority
+        sizes="(min-width: 768px) 736px, 100vw"
+      />
       <h2>What this site is</h2>
       <p>
         {siteConfig.name} is an independent informational website. It offers a free{" "}
@@ -26,7 +34,9 @@ export default function AboutPage() {
       <p>
         We are not affiliated with, sponsored by, or endorsed by any studio, network, publisher, or rights holder
         mentioned on the site. Character names are trademarks of their respective owners and are used only to
-        identify the characters being described. We do not publish character artwork, because we do not own it.
+        identify the characters being described. We do not publish official character artwork, because we do not
+        own it. The illustrations on this site show original characters made for it, such as our goggle-wearing
+        fox.
       </p>
 
       <h2>How the directory is compiled</h2>

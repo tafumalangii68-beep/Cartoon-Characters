@@ -52,6 +52,13 @@ tests/               node:test unit tests
 
 **Add analytics later**: add the service name to `optionalServices` in `lib/site-config.ts`, wrap its `<Script>` in `<ConsentGate category="analytics">` so it only loads after consent, bump `CONSENT_VERSION` in `lib/consent.ts` so visitors are asked again, and update the Privacy and Cookie policies.
 
+## Images
+
+Original illustrations live in `public/images/` (WebP, 13–87 KB each). The social image is `og-cover.jpg`, and the app icons are `app/icon.png` and `app/apple-icon.png`. Pages import images statically through `next/image`, so their sizes are known ahead of time (no layout shift) and they are lazy-loaded below the fold.
+
+- **Never add official character artwork**, or illustrations that closely resemble real trademarked characters.
+- The classic and TV category pages have no banner yet. The drafts supplied for them resembled Mickey Mouse and Oswald the Lucky Rabbit too closely to publish. To add one, generate a clearly original design, put the file in `public/images/`, and add an entry to the `banners` map in `app/categories/[slug]/page.tsx`.
+
 ## Deployment
 
 The output works on any Node host or on Vercel with no configuration (`npm run build`, then `npm start`). No environment variables need to be set.

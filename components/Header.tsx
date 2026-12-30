@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { mainNav, siteConfig } from "@/lib/site-config";
+import logo from "@/public/images/logo.png";
 import MobileNav from "./MobileNav";
 
 export default function Header() {
@@ -7,9 +9,7 @@ export default function Header() {
     <header className="relative border-b border-stone bg-paper">
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-ink">
-          <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-lg bg-accent text-sm font-bold text-white">
-            CC
-          </span>
+          <Image src={logo} alt="" width={32} height={32} priority className="h-8 w-8" />
           {siteConfig.name}
         </Link>
 

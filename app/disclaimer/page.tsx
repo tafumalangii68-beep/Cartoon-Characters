@@ -20,10 +20,11 @@ export default function DisclaimerPage() {
         identification and commentary only.
       </p>
 
-      <h2>No character artwork</h2>
+      <h2>Illustrations</h2>
       <p>
-        The site does not reproduce copyrighted character artwork. Any illustrations on the site are original
-        diagrams that do not depict existing characters.
+        The site does not reproduce official or copyrighted character artwork. The illustrations on the site show
+        original characters created for this website. They are not intended to depict, and are not affiliated
+        with, any existing character.
       </p>
 
       <h2>General information only</h2>

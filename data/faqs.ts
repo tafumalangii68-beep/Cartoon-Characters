@@ -57,9 +57,9 @@ export const generalFaqs: FaqItem[] = [
       "Designers commonly point to a clear, recognizable silhouette, a simple and limited color palette, exaggerated features, and a personality that comes through in how the character moves and reacts. Our guide to creating a cartoon character covers each of these in detail.",
   },
   {
-    question: "Why are there no character images on this site?",
+    question: "Why don't you show pictures of the characters?",
     answer:
-      "Character artwork is owned by the studios and rights holders. We do not have permission to reproduce it, so the site provides factual information only. Official images are available from each rights holder's own websites.",
+      "Character artwork is owned by the studios and rights holders. We do not have permission to reproduce it, so the directory provides factual information only. The illustrations you see on the site show original characters made for this website. Official images are available from each rights holder's own websites.",
   },
   {
     question: "Is this site affiliated with any studio?",

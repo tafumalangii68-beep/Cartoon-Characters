@@ -11,6 +11,30 @@ import { characters } from "@/data/characters";
 import { categoryOrder, charactersIn } from "@/lib/finder";
 import { buildMetadata, faqSchema, itemListSchema, webPageSchema } from "@/lib/seo";
 import type { CategorySlug } from "@/types";
+import type { StaticImageData } from "next/image";
+import Illustration from "@/components/Illustration";
+import bannerAnimal from "@/public/images/banner-animal.webp";
+import bannerVillains from "@/public/images/banner-villains.webp";
+import bannerSidekicks from "@/public/images/banner-sidekicks.webp";
+
+/**
+ * Original illustrations for category pages. Classic and TV have none yet: the drafts
+ * supplied resembled real trademarked characters too closely to publish.
+ */
+const banners: Partial<Record<CategorySlug, { src: StaticImageData; alt: string }>> = {
+  "animal-cartoon-characters": {
+    src: bannerAnimal,
+    alt: "Original cartoon animals walking together: a rabbit in overalls, a cat in a scarf, a duck with glasses, and a small mouse",
+  },
+  "cartoon-villains": {
+    src: bannerVillains,
+    alt: "Original cartoon villain in a top hat and cape rubbing his hands, with a castle under the moon behind him",
+  },
+  "cartoon-sidekicks": {
+    src: bannerSidekicks,
+    alt: "Original fox hero with a scarf standing confidently beside a nervous sidekick holding a map",
+  },
+};
 
 /** All five category pages are prerendered at build time; any other slug returns a real 404. */
 export const dynamicParams = false;
@@ -58,6 +82,9 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
       />
 
       <div className="container-page">
+        {banners[cat.slug] && (
+          <Illustration src={banners[cat.slug]!.src} alt={banners[cat.slug]!.alt} priority className="pt-8" />
+        )}
         <section className="py-10" aria-labelledby="rule">
           <div className="card grid gap-4 p-5 sm:grid-cols-3">
             <div>
