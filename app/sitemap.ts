@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { posts } from "@/data/posts";
 import { categoryOrder } from "@/lib/finder";
 import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -10,6 +11,8 @@ const staticRoutes = [
   "/categories",
   ...categoryOrder.map((slug) => `/categories/${slug}`),
   "/guides/how-to-create-a-cartoon-character",
+  "/blog",
+  ...posts.map((p) => `/blog/${p.slug}`),
   "/faq",
   "/about",
   "/contact",

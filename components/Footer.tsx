@@ -9,7 +9,7 @@ import CookieSettingsButton from "./CookieSettingsButton";
 import { BookIcon, Bush, ChevronRight, Clapperboard, Hills, InfoIcon, SocialIcon } from "./FooterArt";
 
 const linkClass =
-  "group inline-flex items-center gap-2 rounded text-[0.95rem] text-ink/85 transition-colors hover:text-footer-teal dark:hover:text-accent";
+  "group inline-flex items-center gap-1.5 rounded text-sm text-ink/85 transition-colors hover:text-footer-teal dark:hover:text-accent";
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -24,8 +24,8 @@ function FooterLink({ href, children }: { href: string; children: ReactNode }) {
 
 function ColumnHeading({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <h2 className="inline-flex items-center gap-2.5 rounded-2xl bg-footer-mint px-4 py-2 text-lg tracking-tight text-ink">
-      <span className="text-footer-teal dark:text-accent">{icon}</span>
+    <h2 className="inline-flex items-center gap-2 rounded-xl bg-footer-mint px-3 py-1.5 text-base tracking-tight text-ink">
+      <span className="text-footer-teal dark:text-accent [&_svg]:h-5 [&_svg]:w-5">{icon}</span>
       {children}
     </h2>
   );
@@ -35,6 +35,7 @@ const browseLinks = [
   { label: "Character Finder", href: FINDER_PATH },
   ...categoryList.map((c) => ({ label: c.h1, href: `/categories/${c.slug}` })),
   { label: "Character Design Guide", href: "/guides/how-to-create-a-cartoon-character" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export default function Footer() {
@@ -42,52 +43,51 @@ export default function Footer() {
   const year = new Date(siteConfig.contentUpdated).getFullYear();
 
   return (
-    <footer className="relative mt-20 overflow-hidden border-t border-footer-divider bg-footer-bg transition-colors duration-300">
-      <div className="container-page grid gap-10 pb-10 pt-14 md:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-0">
+    <footer className="relative mt-16 overflow-hidden border-t border-footer-divider bg-footer-bg transition-colors duration-300">
+      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-8 pb-4 pt-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-0">
         {/* Brand */}
-        <div className="md:col-span-2 lg:col-span-1 lg:pr-10">
-          <BrandLogo size="lg" />
-          <div className="mt-5 flex items-center gap-6 md:gap-10 lg:gap-6">
-          <div className="min-w-0 max-w-sm lg:flex-1">
-            <p className="max-w-sm text-[0.95rem] leading-relaxed text-muted">
-              An independent guide to famous cartoon characters. Not affiliated with any studio or rights holder.
-              Character names are trademarks of their respective owners.
-            </p>
-            {socials.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-3" aria-label="Follow us">
-                {socials.map((s) => (
-                  <li key={s.network}>
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="me noopener noreferrer"
-                      aria-label={`${siteConfig.name} on ${s.label}`}
-                      className="grid h-11 w-11 place-items-center rounded-full bg-footer-teal text-white shadow-[0_3px_0_0_rgba(0,0,0,0.18)] transition-transform hover:-translate-y-0.5"
-                    >
-                      <SocialIcon network={s.network} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {/* Mascot in a round frame, with motion accents */}
-          <div aria-hidden="true" className="relative hidden shrink-0 sm:block">
-            <svg className="absolute -left-5 -top-3 z-10 h-10 w-10 text-ink" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
-              <path d="M8 8l7 8M21 4v11M33 9l-6 8" />
-            </svg>
-            <div className="h-36 w-36 overflow-hidden rounded-full border-[2.5px] border-footer-teal bg-[#fbf3e6] shadow-[0_4px_0_0_var(--footer-teal)] xl:h-40 xl:w-40">
-              <Image src={mascot} alt="" sizes="160px" className="h-full w-full scale-[1.12] object-cover object-[42%_30%]" />
+        <div className="col-span-2 lg:col-span-1 lg:pr-8">
+          <BrandLogo />
+          <div className="mt-4 flex items-center gap-5">
+            <div className="min-w-0 max-w-xs lg:flex-1">
+              <p className="text-sm leading-relaxed text-muted">
+                An independent guide to famous cartoon characters. Not affiliated with any studio or rights holder.
+                Character names are trademarks of their respective owners.
+              </p>
+              {socials.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Follow us">
+                  {socials.map((s) => (
+                    <li key={s.network}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="me noopener noreferrer"
+                        aria-label={`${siteConfig.name} on ${s.label}`}
+                        className="grid h-9 w-9 place-items-center rounded-full bg-footer-teal text-white transition-transform hover:-translate-y-0.5 [&_svg]:h-4 [&_svg]:w-4"
+                      >
+                        <SocialIcon network={s.network} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-          </div>
+            {/* Mascot in a round frame */}
+            <div aria-hidden="true" className="relative hidden shrink-0 sm:block">
+              <svg className="absolute -left-4 -top-2 z-10 h-7 w-7 text-ink" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
+                <path d="M8 8l7 8M21 4v11M33 9l-6 8" />
+              </svg>
+              <div className="h-24 w-24 overflow-hidden rounded-full border-2 border-footer-teal bg-[#fbf3e6] shadow-[0_3px_0_0_var(--footer-teal)]">
+                <Image src={mascot} alt="" sizes="96px" className="h-full w-full scale-[1.12] object-cover object-[42%_30%]" />
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Browse */}
-        <nav aria-label="Browse" className="lg:border-l lg:border-footer-divider lg:px-10">
+        <nav aria-label="Browse" className="lg:border-l lg:border-footer-divider lg:px-8">
           <ColumnHeading icon={<BookIcon />}>Browse</ColumnHeading>
-          <ul className="mt-5 space-y-3 pl-1">
+          <ul className="mt-3 space-y-1.5 pl-1">
             {browseLinks.map((l) => (
               <FooterLink key={l.href} href={l.href}>{l.label}</FooterLink>
             ))}
@@ -95,9 +95,9 @@ export default function Footer() {
         </nav>
 
         {/* Information */}
-        <nav aria-label="Site information" className="lg:border-l lg:border-footer-divider lg:pl-10">
+        <nav aria-label="Site information" className="lg:border-l lg:border-footer-divider lg:pl-8">
           <ColumnHeading icon={<InfoIcon />}>Information</ColumnHeading>
-          <ul className="mt-5 space-y-3 pl-1">
+          <ul className="mt-3 space-y-1.5 pl-1">
             {footerNav.map((item) => (
               <FooterLink key={item.href} href={item.href}>{item.label}</FooterLink>
             ))}
@@ -111,16 +111,16 @@ export default function Footer() {
       </div>
 
       {/* Scenery + copyright bar */}
-      <div className="relative pt-10">
-        <Hills className="absolute inset-x-0 bottom-0 h-28 w-full" />
-        <Bush className="absolute -left-10 bottom-6 w-40 sm:w-52" />
-        <Bush className="absolute -right-12 bottom-10 hidden w-44 sm:block" flip />
-        <div className="container-page relative pb-4">
-          <div className="relative flex min-h-16 items-center rounded-2xl border-2 border-[#fbf8ed]/80 bg-footer-teal px-5 py-4 pr-5 shadow-[0_8px_24px_-12px_rgba(23,104,93,0.6)] sm:px-7 sm:pr-48">
-            <p className="text-sm text-white sm:text-[0.95rem]">
+      <div className="relative pt-6">
+        <Hills className="absolute inset-x-0 bottom-0 h-16 w-full" />
+        <Bush className="absolute -left-8 bottom-3 w-24 sm:w-32" />
+        <Bush className="absolute -right-8 bottom-5 hidden w-28 sm:block" flip />
+        <div className="container-page relative pb-3">
+          <div className="relative flex items-center rounded-xl border-2 border-[#fbf8ed]/80 bg-footer-teal px-4 py-2.5 sm:px-6 sm:pr-36">
+            <p className="text-xs text-white sm:text-sm">
               © {year} {siteConfig.name}. Information is provided for general reference only.
             </p>
-            <Clapperboard className="absolute -top-14 right-2 hidden w-44 sm:block" />
+            <Clapperboard className="absolute -top-8 right-2 hidden w-28 sm:block" />
           </div>
         </div>
       </div>

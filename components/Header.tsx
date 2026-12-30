@@ -22,7 +22,7 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
-          <HeaderSearch className="hidden w-64 md:block xl:w-52" />
+          <HeaderSearch className="hidden w-64 md:block xl:w-44 2xl:w-56" />
           <div className="hidden md:block">
             <ThemeToggle />
           </div>

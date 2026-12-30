@@ -74,6 +74,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   { label: "Design Guide", href: "/guides/how-to-create-a-cartoon-character" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];
