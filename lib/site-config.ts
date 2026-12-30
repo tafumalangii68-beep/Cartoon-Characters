@@ -1,0 +1,52 @@
+/**
+ * Public site configuration. This is a plain TypeScript file on purpose:
+ * the project uses no environment variables, API keys, or .env files.
+ * Edit the values here and rebuild.
+ */
+export const siteConfig = {
+  name: "Cartoon Characters",
+  /** Canonical origin. No trailing slash. Hostnames are case-insensitive, so it is stored in lowercase. */
+  url: "https://cartooncharacters.com",
+  locale: "en_US",
+  language: "en",
+  tagline: "Search and explore famous cartoon characters",
+  description:
+    "Search a curated directory of famous cartoon characters by era, role, species, and where they first appeared, with guides to classic characters, villains, sidekicks, and more.",
+  /**
+   * LAUNCH REQUIREMENT: set the owner's real contact email before publishing.
+   * While this is empty, the contact page explains that no email has been published yet.
+   */
+  contactEmail: "" as string,
+  /** Date the content was last reviewed (YYYY-MM-DD). Used for the sitemap and legal pages. */
+  contentUpdated: "2026-12-30",
+  /**
+   * Optional tracking. Nothing is loaded unless a real service is configured here
+   * AND the visitor consents to that category. Both are off/empty by default.
+   */
+  optionalServices: {
+    analytics: [] as string[],
+    marketing: [] as string[],
+  },
+} as const;
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export const mainNav: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Categories", href: "/categories" },
+  { label: "Design Guide", href: "/guides/how-to-create-a-cartoon-character" },
+  { label: "FAQ", href: "/faq" },
+  { label: "About", href: "/about" },
+];
+
+export const footerNav: NavItem[] = [
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
+  { label: "Disclaimer", href: "/disclaimer" },
+];

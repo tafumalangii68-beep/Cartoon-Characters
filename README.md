@@ -1,0 +1,63 @@
+# Cartoon Characters
+
+A static, SEO-focused Next.js website for **https://cartooncharacters.com**: a client-side Character Finder (search and filter a curated directory of famous cartoon characters), five category pages, a character design guide, an FAQ page, and the trust and legal pages.
+
+- No `.env` files, environment variables, API keys, database, accounts, or custom backend.
+- Every page is prerendered at build time. The only client-side JavaScript is the finder, the mobile menu, the cookie banner and settings, and the contact form helper.
+- No analytics, ads, third-party scripts, or web fonts are loaded.
+
+## Requirements
+
+- Node.js 20.9 or newer (tested with Node 26)
+- npm
+
+## Commands
+
+```bash
+npm install          # install dependencies
+npm run dev          # development server at http://localhost:3000
+npm run build        # production build (static prerender)
+npm start            # serve the production build
+npm run lint         # ESLint
+npm run typecheck    # generate Next route types, then run tsc
+npm test             # unit tests for finder logic, content, and consent (node:test)
+```
+
+## Before launch (owner checklist)
+
+1. **Contact email**: set `contactEmail` in `lib/site-config.ts`. Until then, the contact page says no email has been published yet, and the mailto form stays hidden.
+2. **Domain**: confirm `url` in `lib/site-config.ts`. Canonicals, the sitemap, robots.txt, and Open Graph URLs are all generated from it.
+3. **Fact check**: spot-check entries in `data/characters.ts`. They were compiled from widely published information and have not been checked against primary sources.
+4. **Legal review**: have the Privacy Policy, Terms, Cookie Policy, and Disclaimer reviewed for your jurisdiction. The governing-law clause in the Terms is generic on purpose, and the server-log section of the Privacy Policy should match what your host actually logs.
+5. **Search Console**: after deploying, submit `https://<domain>/sitemap.xml`.
+
+## Project structure
+
+```
+app/                 Routes, layout, sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg
+  categories/[slug]/ Five statically generated category pages (unknown slugs return 404)
+  guides/...         Character design guide
+components/          Header, MobileNav, Footer, CharacterFinder, CookieConsent, ConsentGate, Breadcrumbs, ...
+data/                characters.ts (dataset), categories.ts (page content), faqs.ts
+lib/                 finder.ts (filter + category rules), seo.ts (metadata + JSON-LD), consent.ts, site-config.ts
+types/               Shared TypeScript types
+tests/               node:test unit tests
+```
+
+## Common tasks
+
+**Add a character**: add an entry to `data/characters.ts`. The `year` field is the year of first public release or publication. Category membership is computed automatically by `categoryRules` in `lib/finder.ts`, so you never edit category lists by hand. Run `npm test` afterwards.
+
+**Add a category**: add a slug to `CategorySlug` in `types/index.ts`, a rule to `categoryRules` and `categoryOrder` in `lib/finder.ts`, and content to `data/categories.ts`. The page, sitemap entry, footer link, and finder filter are generated from these.
+
+**Add analytics later**: add the service name to `optionalServices` in `lib/site-config.ts`, wrap its `<Script>` in `<ConsentGate category="analytics">` so it only loads after consent, bump `CONSENT_VERSION` in `lib/consent.ts` so visitors are asked again, and update the Privacy and Cookie policies.
+
+## Deployment
+
+The output works on any Node host or on Vercel with no configuration (`npm run build`, then `npm start`). No environment variables need to be set.
+
+## SEO notes
+
+- Keyword map: `/` → "cartoon characters"; `/categories/classic-cartoon-characters` → "classic cartoon characters"; `/categories/animal-cartoon-characters` → "animal cartoon characters"; `/categories/cartoon-villains` → "cartoon villains"; `/categories/cartoon-sidekicks` → "cartoon sidekicks"; `/categories/tv-cartoon-characters` → "TV cartoon characters"; `/guides/how-to-create-a-cartoon-character` → "how to create a cartoon character"; `/faq` → general questions about cartoon characters. Homepage FAQs cover using the finder, and `/faq` covers general questions, so the two pages don't compete for the same queries.
+- Structured data: WebSite, WebPage, BreadcrumbList, ItemList (category lists), FAQPage (category and FAQ pages), and Article (guide). There are no ratings, reviews, or Organization/Person markup, because no such verified information exists.
+- No search volumes were used or invented. Validate keyword choices with a real keyword tool before investing in more content.
