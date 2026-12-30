@@ -3,6 +3,7 @@ import ContactEmail from "@/components/ContactEmail";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 import LegalPage from "@/components/LegalPage";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -37,10 +38,11 @@ export default function PrivacyPolicyPage() {
 
       <h3>Browser storage</h3>
       <p>
-        We save one item in your browser&apos;s local storage, named <code>{CONSENT_STORAGE_KEY}</code>. It records
-        whether you accepted or rejected optional cookies, and when. It stays on your device until you clear your
-        browser data or change your choice, and we cannot read it remotely. You can review or change it at any time
-        using <CookieSettingsButton className="text-accent underline" />.
+        We save at most two small items in your browser&apos;s local storage. <code>{CONSENT_STORAGE_KEY}</code>{" "}
+        records whether you accepted or rejected optional cookies, and when. <code>{THEME_STORAGE_KEY}</code> is
+        saved only if you use the light/dark theme toggle, and records the theme you chose. Both stay on your device
+        until you clear your browser data, and we cannot read them remotely. You can review or change your cookie
+        choice at any time using <CookieSettingsButton className="text-accent underline" />.
       </p>
 
       <h3>Analytics and advertising</h3>
@@ -67,7 +69,8 @@ export default function PrivacyPolicyPage() {
 
       <h2>Third-party services</h2>
       <p>
-        The site does not load fonts, scripts, or images from third-party services. Links to other websites are
+        The site does not load fonts, scripts, or images from third-party services. Its heading font is bundled
+        with the site and served from our own domain. Links to other websites are
         governed by those websites&apos; own privacy policies.
       </p>
 
@@ -79,7 +82,7 @@ export default function PrivacyPolicyPage() {
         Depending on where you live, you may have rights to access, correct, or delete personal information about
         you, and to opt out of its sale or sharing. Because we hold very little information, the most relevant
         rights are about emails you have sent us; contact us to exercise them. You can delete the consent item
-        yourself at any time by clearing your browser&apos;s site data.
+        yourself at any time by clearing your browser&apos;s site data. The same applies to the saved theme.
       </p>
 
       <h2>Children</h2>

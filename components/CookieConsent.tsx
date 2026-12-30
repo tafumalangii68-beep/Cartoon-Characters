@@ -67,8 +67,8 @@ export default function CookieConsent() {
         >
           <div className="container-page flex flex-col gap-3 py-3 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
             <p className="max-w-2xl text-sm text-ink">
-              We use browser storage only to remember this choice. Optional analytics and marketing cookies are off
-              by default, and this site does not currently use any.{" "}
+              We use browser storage only to remember your preferences, like this choice. Optional analytics and
+              marketing cookies are off by default, and this site does not currently use any.{" "}
               <Link href="/privacy-policy" className="text-link">Privacy Policy</Link>
             </p>
             <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
@@ -114,8 +114,8 @@ export default function CookieConsent() {
                 <span className="text-xs font-semibold uppercase tracking-wide text-muted">Always on</span>
               </div>
               <p className="mt-1 text-sm text-muted">
-                Remembers your cookie choice so this banner does not reappear on every page. Stored in your
-                browser&apos;s local storage; nothing is sent to us.
+                Remembers your cookie choice so this banner does not reappear on every page, and your theme if you
+                change it. Stored in your browser&apos;s local storage; nothing is sent to us.
               </p>
             </div>
 

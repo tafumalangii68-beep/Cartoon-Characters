@@ -74,6 +74,6 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "Does this website use cookies?",
     answer:
-      "The site stores one small item in your browser to remember your cookie choice. It does not currently use analytics or advertising cookies. See the cookie policy for details, and use the Cookie Settings link in the footer to change your choice at any time.",
+      "The site stores small items in your browser only to remember your cookie choice and, if you use the theme toggle, your light or dark theme. It does not currently use analytics or advertising cookies. See the cookie policy for details, and use the Cookie Settings link in the footer to change your choice at any time.",
   },
 ];

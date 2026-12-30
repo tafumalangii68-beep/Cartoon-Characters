@@ -53,8 +53,12 @@ const selects: { key: SelectKey; label: string; any: string | null; options: { v
   },
 ];
 
-export default function CharacterFinder() {
-  const [filters, setFilters] = useState<FinderFilters>(emptyFilters);
+/** `initialQuery` pre-fills the search, e.g. from the header search box (/?q=...). */
+export default function CharacterFinder({ initialQuery = "" }: { initialQuery?: string }) {
+  const [filters, setFilters] = useState<FinderFilters>(() => ({
+    ...emptyFilters,
+    query: initialQuery.slice(0, MAX_QUERY_LENGTH),
+  }));
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [spotlightId, setSpotlightId] = useState<string | null>(null);
   const resultsHeadingRef = useRef<HTMLHeadingElement>(null);

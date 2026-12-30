@@ -2,6 +2,7 @@ import Link from "next/link";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 import LegalPage from "@/components/LegalPage";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 import { buildMetadata } from "@/lib/seo";
 
 const title = "Cookie Policy";
@@ -13,7 +14,7 @@ export const metadata = buildMetadata({ title, description, path: "/cookie-polic
 export default function CookiePolicyPage() {
   return (
     <LegalPage title={title} description={description} path="/cookie-policy"
-      intro="This site uses no tracking cookies. It stores one small item in your browser to remember your cookie choice.">
+      intro="This site uses no tracking cookies. It stores small items in your browser only to remember your cookie choice and, if you change it, your theme.">
       <h2>What cookies and browser storage are</h2>
       <p>
         Cookies are small text files a website can save in your browser. Local storage is a similar browser feature
@@ -39,6 +40,12 @@ export default function CookiePolicyPage() {
               <td className="border border-stone px-3 py-2">Remembers your cookie choice so the banner is not shown on every page.</td>
               <td className="border border-stone px-3 py-2">Until you clear site data or change your choice</td>
             </tr>
+            <tr>
+              <td className="border border-stone px-3 py-2"><code>{THEME_STORAGE_KEY}</code> (local storage)</td>
+              <td className="border border-stone px-3 py-2">Necessary (preference you set)</td>
+              <td className="border border-stone px-3 py-2">Remembers the light or dark theme you chose with the theme toggle. Saved only if you use the toggle.</td>
+              <td className="border border-stone px-3 py-2">Until you clear site data</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -47,8 +54,9 @@ export default function CookiePolicyPage() {
       <h2>Categories</h2>
       <h3>Necessary</h3>
       <p>
-        Storage needed for the site to work as you expect, here only to remember your consent choice. It cannot be
-        switched off in the settings because without it we could not remember that you switched things off.
+        Storage needed for the site to work as you expect: remembering your consent choice and, if you set one, your
+        theme. It cannot be switched off in the settings because without it we could not remember that you switched
+        things off.
       </p>
       <h3>Analytics (optional, off by default)</h3>
       <p>Would measure how the site is used. No analytics service is currently installed.</p>

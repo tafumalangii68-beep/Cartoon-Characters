@@ -52,6 +52,13 @@ tests/               node:test unit tests
 
 **Add analytics later**: add the service name to `optionalServices` in `lib/site-config.ts`, wrap its `<Script>` in `<ConsentGate category="analytics">` so it only loads after consent, bump `CONSENT_VERSION` in `lib/consent.ts` so visitors are asked again, and update the Privacy and Cookie policies.
 
+## Header, search, and theme
+
+- **Header** (`components/Header.tsx`): sticky. On 1024px and wider it shows the logo, nav, search and theme toggle. Between 768 and 1023px, the nav moves into the menu. Below 768px, the nav, search and toggle are all in the menu (`components/MobileNav.tsx`). Navigation items are set in `mainNav` in `lib/site-config.ts`, and the active page gets a teal pill (`components/NavLinks.tsx`).
+- **Header search** (`components/HeaderSearch.tsx`) does no searching itself. It sends the query to the existing homepage Character Finder via `/?q=...#finder`, and `components/FinderFromUrl.tsx` pre-fills the finder with it.
+- **Theme**: colors are CSS variables in `app/globals.css` (`:root` for light, `[data-theme="dark"]` for dark). A tiny inline script in `app/layout.tsx` applies the saved or system theme before first paint, so the page never flashes the wrong theme. The choice is stored in `localStorage` under `cc-theme` (documented in the Privacy and Cookie policies). Use `dark:` utilities for one-off dark-mode tweaks.
+- **Heading font**: Fraunces, via `next/font`. It's downloaded at build time and served from this site, so the build needs internet access the first time.
+
 ## Images
 
 Original illustrations live in `public/images/` (WebP, 13–87 KB each). The social image is `og-cover.jpg`, and the app icons are `app/icon.png` and `app/apple-icon.png`. Pages import images statically through `next/image`, so their sizes are known ahead of time (no layout shift) and they are lazy-loaded below the fold.

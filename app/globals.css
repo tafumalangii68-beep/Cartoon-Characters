@@ -1,24 +1,67 @@
 @import "tailwindcss";
 
+/* `dark:` utilities follow the data-theme attribute set by the theme script in app/layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /*
- * Design tokens. Brand: white, warm gray, dark charcoal, one muted accent (teal).
+ * Design tokens. Brand: warm cream, charcoal, one muted teal accent.
+ * Raw values live on :root / [data-theme="dark"]; Tailwind utilities reference them,
+ * so every bg-*, text-*, border-* class switches theme automatically.
  * All text colors meet WCAG AA contrast on the backgrounds they are used on.
  */
-@theme {
-  --color-paper: #ffffff;
-  --color-sand: #f7f5f2;        /* warm off-white section background */
-  --color-stone: #e7e3dd;       /* borders */
-  --color-stone-dark: #cfc9c0;  /* input borders */
-  --color-muted: #5f5a54;       /* secondary text, 6.6:1 on white */
-  --color-ink: #1f1d1b;         /* primary text, charcoal */
-  --color-accent: #2f6b64;      /* muted teal, 6.1:1 on white */
-  --color-accent-dark: #24524d;
-  --color-accent-soft: #e6efed;
-  --color-danger: #a3332b;
+:root {
+  --cream: #f8f6f0;        /* page background */
+  --paper: #ffffff;        /* cards, inputs, menus */
+  --sand: #f1ede4;         /* alternate sections, hover */
+  --stone: #e5e0d6;        /* borders */
+  --stone-dark: #cdc6ba;   /* input borders */
+  --muted: #5d5850;        /* secondary text, 6.4:1 on cream */
+  --ink: #242424;          /* primary text, charcoal */
+  --accent: #2f6b64;       /* teal for text and links, 5.8:1 on cream */
+  --accent-dark: #24524d;  /* link hover */
+  --accent-solid: #2f6b64; /* teal fills behind white text */
+  --accent-solid-hover: #24524d;
+  --accent-soft: #e3eeeb;
+  --danger: #a3332b;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --cream: #1a1917;
+  --paper: #232120;
+  --sand: #2a2826;
+  --stone: #393532;
+  --stone-dark: #4d4843;
+  --muted: #b9b2a6;        /* 8.2:1 on dark background */
+  --ink: #f3eee4;          /* soft cream text */
+  --accent: #7dc2b8;       /* lighter teal for contrast on charcoal, 8.4:1 */
+  --accent-dark: #9bd3ca;
+  --accent-solid: #2f6b64; /* white text on this is 6.1:1 */
+  --accent-solid-hover: #3a8077;
+  --accent-soft: #1e3431;
+  --danger: #f08b80;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-stone: var(--stone);
+  --color-stone-dark: var(--stone-dark);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 
-  --radius-card: 0.75rem;
+  --radius-card: 0.875rem;
 }
 
 @layer base {
@@ -27,11 +70,20 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--color-paper);
+    background: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.6;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  /* Editorial display face for page and section headings. */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
   }
   :focus-visible {
     outline: 3px solid var(--color-accent);
@@ -79,11 +131,11 @@
     cursor: pointer;
   }
   .btn-primary {
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
   }
   .btn-primary:hover {
-    background: var(--color-accent-dark);
+    background: var(--color-accent-solid-hover);
   }
   .btn-secondary {
     background: var(--color-paper);

@@ -36,10 +36,11 @@ export interface NavItem {
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: "Characters", href: "/#finder" },
   { label: "Categories", href: "/categories" },
-  { label: "Design Guide", href: "/guides/how-to-create-a-cartoon-character" },
-  { label: "FAQ", href: "/faq" },
-  { label: "About", href: "/about" },
+  { label: "About Us", href: "/about" },
+  { label: "FAQs", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav: NavItem[] = [

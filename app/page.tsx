@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import heroImage from "@/public/images/hero-finder.webp";
 import CharacterFinder from "@/components/CharacterFinder";
+import FinderFromUrl from "@/components/FinderFromUrl";
 import CategoryCards from "@/components/CategoryCards";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
@@ -38,37 +40,58 @@ export default function HomePage() {
     <>
       <JsonLd data={[webSiteSchema(), webPageSchema({ title, description, path: "/" })]} />
 
-      {/* Above the fold: headline, short intro, and the working tool. */}
-      <section id="finder" className="scroll-mt-4 border-b border-stone bg-sand">
-        <div className="container-page py-8 sm:py-12">
-          <div className="flex items-center justify-between gap-8">
+      {/* Hero: two columns on desktop, stacked on mobile. The working finder follows directly. */}
+      <section className="relative overflow-hidden border-b border-stone bg-sand">
+        {/* Soft decorative shapes */}
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-soft opacity-70 blur-2xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-accent-soft opacity-50 blur-2xl" />
+
+        <div className="container-page relative py-10 sm:py-14">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-12">
             <div>
-              <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
+              <p className="inline-flex items-center gap-2 rounded-full border border-stone bg-paper px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Free character directory
+              </p>
+              <h1 className="mt-4 max-w-2xl text-4xl leading-[1.1] text-ink sm:text-5xl">
                 Cartoon Characters: Search and Explore Famous Characters
               </h1>
-              <p className="mt-3 max-w-2xl text-lg text-muted">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
                 Look up {characters.length} well-known characters from cartoons, animated films, TV series, and comic
                 strips. Filter by era, role, or species and see where each one first appeared.
               </p>
-              <p className="mt-2 flex items-center gap-2 text-sm text-muted">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a href="#finder" className="btn btn-primary rounded-full px-6">Start exploring</a>
+                <Link href="/categories" className="btn btn-secondary rounded-full px-6">Browse categories</Link>
+              </div>
+              <p className="mt-5 flex items-start gap-2 text-sm text-muted">
+                <svg aria-hidden="true" className="mt-0.5 shrink-0 text-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="4" y="11" width="16" height="10" rx="2" />
                   <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                 </svg>
                 Searches run in your browser. Nothing you type is sent or saved, and no account is needed.
               </p>
             </div>
-            {/* Decorative; hidden on small screens so the finder stays above the fold. */}
-            <Image
-              src={heroImage}
-              alt=""
-              priority
-              sizes="260px"
-              className="hidden h-auto w-[260px] shrink-0 mix-blend-multiply lg:block"
-            />
+
+            {/* Mascot. Decorative, so alt="" (the heading already says what the page is). */}
+            <div className="relative mx-auto w-full max-w-[15rem] sm:max-w-xs lg:max-w-none">
+              <div aria-hidden="true" className="absolute inset-3 rotate-3 rounded-[2rem] bg-accent-solid/15" />
+              <div className="relative rounded-[2rem] border border-stone bg-white p-5 shadow-[0_18px_40px_-20px_rgba(36,36,36,0.35)]">
+                <Image
+                  src={heroImage}
+                  alt=""
+                  priority
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 320px, 240px"
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
           </div>
-          <div className="mt-6">
-            <CharacterFinder />
+
+          <div id="finder" className="mt-10 scroll-mt-24">
+            <Suspense fallback={<CharacterFinder />}>
+              <FinderFromUrl />
+            </Suspense>
           </div>
         </div>
       </section>
