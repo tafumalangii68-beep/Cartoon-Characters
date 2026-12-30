@@ -121,6 +121,7 @@ export const mainNav: NavItem[] = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav: NavItem[] = [

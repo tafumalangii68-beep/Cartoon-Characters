@@ -14,7 +14,7 @@ import ThemeToggle from "./ThemeToggle";
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-stone bg-cream/90 backdrop-blur-md transition-colors duration-300">
-      <div className="container-page flex h-[4.25rem] items-center gap-3 xl:gap-5">
+      <div className="container-page flex h-[4.25rem] items-center gap-3 xl:gap-3 2xl:gap-5">
         <BrandLogo priority />
 
         <nav aria-label="Main" className="mx-auto hidden shrink-0 xl:block">
@@ -22,7 +22,7 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
-          <HeaderSearch className="hidden w-64 md:block xl:w-40 2xl:w-56" />
+          <HeaderSearch className="hidden w-64 md:block xl:w-32 2xl:w-52" />
           <div className="hidden md:block">
             <ThemeToggle />
           </div>

@@ -76,7 +76,7 @@ function Dropdown({ item, active }: { item: NavItem; active: boolean }) {
             requestAnimationFrame(() => document.getElementById(menuId)?.querySelector("a")?.focus());
           }
         }}
-        className={`${pill} inline-flex items-center gap-1 whitespace-nowrap border-2 px-2 py-1 text-sm 2xl:px-3.5 ${
+        className={`${pill} inline-flex items-center gap-1 whitespace-nowrap border-2 px-1.5 py-1 text-sm 2xl:px-3 ${
           active ? `${activeCls} border-accent-solid` : open ? "border-accent-solid bg-paper text-ink" : `border-transparent ${idleCls}`
         }`}
       >
@@ -182,7 +182,7 @@ export default function NavLinks({
               href={item.href}
               onClick={onNavigate}
               aria-current={linkActive ? "page" : undefined}
-              className={`${pill} block whitespace-nowrap px-2 py-1.5 text-sm 2xl:px-3.5 ${linkActive ? activeCls : idleCls}`}
+              className={`${pill} block whitespace-nowrap px-1.5 py-1.5 text-sm 2xl:px-3 ${linkActive ? activeCls : idleCls}`}
             >
               {item.label}
             </Link>
