@@ -41,17 +41,38 @@ export const socialLinks: { network: "youtube" | "instagram" | "x" | "facebook" 
   { network: "pinterest", label: "Pinterest", url: "" },
 ];
 
+export type NavIconName =
+  | "grid" | "star" | "flame" | "layers" | "az" | "heart" | "smile" | "sparkles"
+  | "paw" | "person" | "robot" | "monster" | "alien" | "tv" | "clapper"
+  | "shield" | "mask" | "people" | "crown" | "bolt" | "wizard";
+
 export interface NavItem {
   label: string;
   href: string;
   /** Optional dropdown items (desktop) / nested list (mobile). */
   children?: NavItem[];
+  /** Small icon shown in dropdowns. */
+  icon?: NavIconName;
+  /** Dropdown column (1 or 2) for two-column menus. */
+  column?: 1 | 2;
 }
 
 /** URL of the Character Finder. Use `finderUrl()` to build links with a query. */
 export const FINDER_PATH = "/character-finder";
 
-export function finderUrl(params: { q?: string; c?: string; category?: string } = {}): string {
+/** Finder URL parameters. Every one is optional; the finder ignores invalid values. */
+export interface FinderParams {
+  q?: string;
+  c?: string;
+  category?: string;
+  role?: string;
+  kind?: string;
+  medium?: string;
+  audience?: string;
+  sort?: string;
+}
+
+export function finderUrl(params: FinderParams = {}): string {
   const search = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v) search.set(k, v);
   const qs = search.toString();
@@ -62,15 +83,38 @@ export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Character Finder", href: FINDER_PATH },
   {
+    // Items without matching data point to the closest real page (see README).
+    label: "Cartoon Characters",
+    href: FINDER_PATH,
+    children: [
+      { label: "All Cartoon Characters", href: FINDER_PATH, icon: "grid" },
+      { label: "Famous Cartoon Characters", href: finderUrl({ sort: "oldest" }), icon: "star" },
+      { label: "Popular Cartoon Characters", href: "/#featured", icon: "flame" },
+      { label: "Classic Cartoon Characters", href: "/categories/classic-cartoon-characters", icon: "layers" },
+      { label: "Cartoon Characters A–Z", href: finderUrl({ sort: "name" }), icon: "az" },
+      { label: "Cute Cartoon Characters", href: finderUrl({ kind: "animal", audience: "family" }), icon: "heart" },
+      { label: "Funny Cartoon Characters", href: "/categories/cartoon-sidekicks", icon: "smile" },
+      { label: "New Cartoon Characters", href: finderUrl({ sort: "newest" }), icon: "sparkles" },
+    ],
+  },
+  {
     label: "Categories",
     href: "/categories",
     children: [
-      { label: "All categories", href: "/categories" },
-      { label: "Classic Cartoon Characters", href: "/categories/classic-cartoon-characters" },
-      { label: "Animal Cartoon Characters", href: "/categories/animal-cartoon-characters" },
-      { label: "Cartoon Villains", href: "/categories/cartoon-villains" },
-      { label: "Cartoon Sidekicks", href: "/categories/cartoon-sidekicks" },
-      { label: "TV Cartoon Characters", href: "/categories/tv-cartoon-characters" },
+      { label: "All Categories", href: "/categories", icon: "grid", column: 1 },
+      { label: "Animal Characters", href: "/categories/animal-cartoon-characters", icon: "paw", column: 1 },
+      { label: "Human Characters", href: finderUrl({ kind: "human" }), icon: "person", column: 1 },
+      { label: "Robot Characters", href: finderUrl({ q: "robot" }), icon: "robot", column: 1 },
+      { label: "Monster Characters", href: finderUrl({ q: "monster" }), icon: "monster", column: 1 },
+      { label: "Alien Characters", href: finderUrl({ q: "alien" }), icon: "alien", column: 1 },
+      { label: "TV Cartoon Characters", href: "/categories/tv-cartoon-characters", icon: "tv", column: 1 },
+      { label: "Animated Movie Characters", href: finderUrl({ medium: "feature-film" }), icon: "clapper", column: 1 },
+      { label: "Cartoon Heroes", href: finderUrl({ role: "hero" }), icon: "shield", column: 2 },
+      { label: "Cartoon Villains", href: "/categories/cartoon-villains", icon: "mask", column: 2 },
+      { label: "Cartoon Sidekicks", href: "/categories/cartoon-sidekicks", icon: "people", column: 2 },
+      { label: "Cartoon Princesses", href: finderUrl({ q: "princess" }), icon: "crown", column: 2 },
+      { label: "Superhero Characters", href: finderUrl({ q: "superhero" }), icon: "bolt", column: 2 },
+      { label: "Fantasy Characters", href: finderUrl({ kind: "other" }), icon: "wizard", column: 2 },
     ],
   },
   { label: "Design Guide", href: "/guides/how-to-create-a-cartoon-character" },

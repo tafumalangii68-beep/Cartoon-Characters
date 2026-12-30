@@ -53,7 +53,7 @@ export default function HeaderSearch({
           value={value}
           maxLength={MAX_QUERY_LENGTH}
           onChange={(e) => setValue(e.target.value)}
-          placeholder={lg ? "Search for a cartoon character..." : "Search characters..."}
+          placeholder={lg ? "Search for a cartoon character..." : "Search..."}
           autoComplete="off"
           enterKeyHint="search"
           className={

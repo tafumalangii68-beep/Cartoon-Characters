@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { NavItem } from "@/lib/site-config";
+import NavIcon from "./NavIcon";
 
 /** True when `href` is the current section. */
 export function isActive(pathname: string, href: string): boolean {
-  if (href.includes("#")) return false;
+  if (href.includes("#") || href.includes("?")) return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(href + "/");
 }
@@ -24,13 +25,30 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
+function DropdownLink({ item, onClick }: { item: NavItem; onClick: () => void }) {
+  return (
+    <li>
+      <Link
+        href={item.href}
+        onClick={onClick}
+        className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-mint focus-visible:bg-mint"
+      >
+        {item.icon && <NavIcon name={item.icon} className="h-5 w-5 shrink-0" />}
+        <span className="whitespace-nowrap">{item.label}</span>
+      </Link>
+    </li>
+  );
+}
+
 /** Desktop dropdown. Opens on click or keyboard; closes on Escape, outside click, or navigation. */
 function Dropdown({ item, active }: { item: NavItem; active: boolean }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
-  const pathname = usePathname();
+  const children = item.children!;
+  const twoColumns = children.some((c) => c.column === 2);
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
@@ -58,7 +76,9 @@ function Dropdown({ item, active }: { item: NavItem; active: boolean }) {
             requestAnimationFrame(() => document.getElementById(menuId)?.querySelector("a")?.focus());
           }
         }}
-        className={`${pill} inline-flex items-center gap-1 px-2.5 py-1.5 text-sm xl:px-3.5 ${active ? activeCls : idleCls}`}
+        className={`${pill} inline-flex items-center gap-1 whitespace-nowrap border-2 px-2 py-1 text-sm 2xl:px-3.5 ${
+          active ? `${activeCls} border-accent-solid` : open ? "border-accent-solid bg-paper text-ink" : `border-transparent ${idleCls}`
+        }`}
       >
         {item.label}
         <Chevron open={open} />
@@ -66,26 +86,25 @@ function Dropdown({ item, active }: { item: NavItem; active: boolean }) {
       <div
         id={menuId}
         hidden={!open}
-        className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-2xl border border-stone bg-paper p-2 shadow-[var(--shadow-lift)]"
+        className="absolute left-0 top-full z-50 mt-3 w-max rounded-2xl border-2 border-accent-solid/70 bg-white p-2 shadow-[var(--shadow-lift)] dark:bg-paper"
       >
-        <ul>
-          {item.children!.map((child) => {
-            const current = pathname === child.href;
-            return (
-              <li key={child.href}>
-                <Link
-                  href={child.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={current ? "page" : undefined}
-                  className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${current ? "bg-mint text-accent" : "text-ink hover:bg-sand"}`}
-                >
-                  {child.label}
-                  <span aria-hidden="true" className="text-muted">→</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        {twoColumns ? (
+          <div className="grid grid-cols-2 divide-x divide-stone">
+            {[1, 2].map((col) => (
+              <ul key={col} className={col === 2 ? "pl-2" : "pr-2"}>
+                {children.filter((c) => (c.column ?? 1) === col).map((c) => (
+                  <DropdownLink key={c.label} item={c} onClick={close} />
+                ))}
+              </ul>
+            ))}
+          </div>
+        ) : (
+          <ul>
+            {children.map((c) => (
+              <DropdownLink key={c.label} item={c} onClick={close} />
+            ))}
+          </ul>
+        )}
       </div>
     </li>
   );
@@ -108,32 +127,42 @@ export default function NavLinks({
       <ul className="flex flex-col gap-1">
         {items.map((item) => {
           const active = isActive(pathname, item.href);
+          if (item.children) {
+            return (
+              <li key={item.label}>
+                <details className="group rounded-2xl [&[open]]:bg-paper">
+                  <summary className={`${pill} flex cursor-pointer list-none items-center justify-between px-4 py-3 text-base [&::-webkit-details-marker]:hidden ${active ? "text-accent" : "text-muted hover:text-ink"}`}>
+                    {item.label}
+                    <svg aria-hidden="true" className="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+                  </summary>
+                  <ul className="grid gap-0.5 px-2 pb-2 sm:grid-cols-2">
+                    {item.children.map((child) => (
+                      <li key={child.label}>
+                        <Link
+                          href={child.href}
+                          onClick={onNavigate}
+                          className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-ink hover:bg-mint"
+                        >
+                          {child.icon && <NavIcon name={child.icon} className="h-5 w-5 shrink-0" />}
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            );
+          }
           return (
-            <li key={item.href}>
+            <li key={item.label}>
               <Link
                 href={item.href}
                 onClick={onNavigate}
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={active ? "page" : undefined}
                 className={`${pill} block px-4 py-3 text-base ${active ? activeCls : idleCls}`}
               >
                 {item.label}
               </Link>
-              {item.children && (
-                <ul className="ml-4 mt-1 border-l-2 border-mint pl-3">
-                  {item.children.slice(1).map((child) => (
-                    <li key={child.href}>
-                      <Link
-                        href={child.href}
-                        onClick={onNavigate}
-                        aria-current={pathname === child.href ? "page" : undefined}
-                        className={`block rounded-xl px-3 py-2 text-sm ${pathname === child.href ? "font-semibold text-accent" : "text-muted hover:text-ink"}`}
-                      >
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </li>
           );
         })}
@@ -142,17 +171,18 @@ export default function NavLinks({
   }
 
   return (
-    <ul className="flex items-center gap-0.5 xl:gap-1">
+    <ul className="flex items-center gap-0.5">
       {items.map((item) => {
-        const active = isActive(pathname, item.href);
-        if (item.children) return <Dropdown key={item.href} item={item} active={active} />;
+        const active = isActive(pathname, item.href) && item.label === "Categories";
+        if (item.children) return <Dropdown key={item.label} item={item} active={active} />;
+        const linkActive = isActive(pathname, item.href);
         return (
-          <li key={item.href}>
+          <li key={item.label}>
             <Link
               href={item.href}
               onClick={onNavigate}
-              aria-current={active ? "page" : undefined}
-              className={`${pill} block px-2.5 py-1.5 text-sm xl:px-3.5 ${active ? activeCls : idleCls}`}
+              aria-current={linkActive ? "page" : undefined}
+              className={`${pill} block whitespace-nowrap px-2 py-1.5 text-sm 2xl:px-3.5 ${linkActive ? activeCls : idleCls}`}
             >
               {item.label}
             </Link>

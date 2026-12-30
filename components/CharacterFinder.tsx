@@ -61,6 +61,16 @@ export interface FinderInit {
   category?: string;
   /** Character id to open in the detail panel. */
   selected?: string;
+  role?: string;
+  kind?: string;
+  medium?: string;
+  audience?: string;
+  sort?: string;
+}
+
+/** Accept a URL value only if it is one of the allowed options. */
+function pick<T extends string>(value: string | undefined, allowed: readonly string[], fallback: T): T {
+  return value && allowed.includes(value) ? (value as T) : fallback;
 }
 
 export default function CharacterFinder({ init = {} }: { init?: FinderInit }) {
@@ -68,6 +78,11 @@ export default function CharacterFinder({ init = {} }: { init?: FinderInit }) {
     ...emptyFilters,
     query: (init.query ?? "").slice(0, MAX_QUERY_LENGTH),
     category: init.category && isCategory(init.category) ? init.category : "",
+    role: pick(init.role, Object.keys(roleLabels), ""),
+    kind: pick(init.kind, Object.keys(kindLabels), ""),
+    medium: pick(init.medium, Object.keys(mediumLabels), ""),
+    audience: pick(init.audience, Object.keys(audienceLabels), ""),
+    sort: pick(init.sort, ["oldest", "newest", "name"], "oldest"),
   }));
   const results = useMemo(() => filterCharacters(characters, filters), [filters]);
 
